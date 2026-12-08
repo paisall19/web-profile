@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faizal</title>
+  <meta name="description"
+    content="Portfolio pribadi Mochamad Faizal Aditya Pratama, lulusan S1 Sistem Informasi Universitas Merdeka Malang (IPK 3,83) & IT Support berpengalaman di troubleshooting, hardware, OS Windows/Linux, dan jaringan MikroTik." />
+  <meta name="author" content="Mochamad Faizal Aditya Pratama" />
+  <meta name="theme-color" content="#F9FBFD" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=4" />
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=4" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=16" />
+</head>
+
+<body>
+  <!-- =========================================================
+       NAVIGATION BAR (Sticky + Blur + Sliding Indicator)
+  ========================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="nav-brand" aria-label="Beranda">
+        <img src="assets/favicon.png?v=4" alt="Logo Faizal" class="brand-logo" width="32" height="32" />
+        <span class="brand-text">Faizal</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+        <a href="#about" class="nav-link">Tentang</a>
+        <a href="#skills" class="nav-link">Keahlian</a>
+        <a href="#experience" class="nav-link">Pengalaman</a>
+        <a href="#education" class="nav-link">Pendidikan</a>
+        <a href="#credentials" class="nav-link">Sertifikasi</a>
+        <a href="#contact" class="nav-link">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Soft Dark Mode Toggle -->
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Ubah tema terang atau gelap"
+          title="Ganti Tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+            </path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="https://wa.me/6283857368821?text=Halo%20Faizal%2C%20saya%20melihat%20portfolio%20IT%20Support%20Anda."
+          target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary nav-cta">Hubungi Saya</a>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Buka menu navigasi"
+          aria-expanded="false" aria-controls="navMenu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         1. HERO SECTION
+    ========================================================== -->
+    <section class="hero" id="home">
+      <div class="container hero-container">
+        <div class="hero-content reveal">
+          <div class="availability-tag">
+            <span class="availability-dot" aria-hidden="true"></span>
+            <span>Malang, Jawa Timur • Terbuka untuk peluang IT Support</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-greeting">Halo, saya</span>
+            Mochamad Faizal Aditya Pratama
+          </h1>
+
+          <p class="hero-role">
+            IT Support <span class="role-sep">/</span> Lulusan S1 Sistem Informasi
+          </p>
+
+          <p class="hero-bio">
+            Lulusan S1 Sistem Informasi Universitas Merdeka Malang (IPK 3,83) yang fokus di bidang
+            IT Support, jaringan MikroTik, perangkat keras, serta sistem operasi Windows dan Linux.
+            Terbiasa menangani kendala teknis secara teliti, cepat, dan rapi baik di lingkungan
+            kantor maupun lapangan.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#experience" class="btn btn-primary">
+              <span>Lihat Pengalaman</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="https://drive.google.com/uc?export=download&id=1tV4baQeWluuF1UEtubB8iRj_0VgkO2zm" target="_blank"
+              rel="noopener noreferrer" class="btn btn-soft">
+              <svg class="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Unduh CV</span>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <!-- Editorial Profile Summary Card -->
+        <aside class="hero-card reveal reveal-delay-1" aria-label="Ringkasan Profil">
+          <div class="hero-card-top">
+            <span class="card-kicker">Ringkasan Profil</span>
+            <span class="card-badge">IPK 3,83</span>
+          </div>
+
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Pendidikan</dt>
+              <dd>S1 Sistem Informasi — Universitas Merdeka Malang</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Fokus Utama</dt>
+              <dd>IT Support, Troubleshooting OS &amp; Jaringan MikroTik</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Sertifikasi &amp; Publikasi</dt>
+              <dd>ID-Networkers (2025) &amp; Jurnal SINTA 4 (2025)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Lokasi</dt>
+              <dd>Malang, Jawa Timur</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Kontak Langsung</dt>
+              <dd>faizaladitya294@gmail.com</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. ABOUT ME SECTION
+    ========================================================== -->
+    <section class="section section-border" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">01 — Tentang Saya</span>
+          <h2 class="section-title">Terbiasa bekerja di laboratorium, kantor, maupun lapangan.</h2>
+        </div>
+
+        <div class="about-grid reveal">
+          <!-- Profile Photo -->
+          <div class="about-photo">
+            <div class="photo-frame">
+              <img src="assets/foto-profil.jpg" alt="Mochamad Faizal Aditya Pratama" class="profile-photo"
+                loading="lazy" />
+            </div>
+          </div>
+
+          <div class="about-body">
+            <p class="about-lead">
+              Saya lulusan <strong>S1 Sistem Informasi Universitas Merdeka Malang</strong> (IPK 3,83)
+              yang banyak berkecimpung langsung dalam operasional IT Support, jaringan komputer, dan
+              pengolahan data.
+            </p>
+            <p>
+              Selama kuliah hingga lulus, saya bertugas sebagai <strong>Asisten Laboratorium</strong> dan
+              <strong>Asisten Dosen</strong> di Fakultas Teknologi Informasi, menjalani magang di
+              <strong>PT. Estetika Sukses Indonesia</strong> dan <strong>BNN Kabupaten Malang</strong>
+              (Maganghub Kemnaker Batch II), serta bekerja lepas sebagai <strong>Technical Support</strong>
+              di <strong>CV. Interlink Network Indonesia</strong>.
+            </p>
+            <p>
+              Dalam bekerja, saya mengutamakan ketelitian, disiplin terhadap prosedur, dan komunikasi
+              yang jelas—baik saat membantu pengguna menyelesaikan kendala perangkat, menata jaringan,
+              maupun berkoordinasi dengan tim.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar-item">
+                <h4>Pengalaman Teknis Langsung</h4>
+                <p>Menangani konfigurasi MikroTik dan Access Point, instalasi kabel LAN, perawatan PC Windows/Linux,
+                  hingga bertugas sebagai teknisi lapangan UTBK, CAT, dan SPPI.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>Teliti &amp; Komunikatif</h4>
+                <p>Terbiasa mendampingi praktikum mahasiswa, membantu kendala harian pengguna, serta melakukan
+                  verifikasi data lapangan secara runtut.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SKILLS SECTION
+    ========================================================== -->
+    <section class="section section-tinted section-border" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">02 — Keahlian</span>
+          <h2 class="section-title">Keahlian teknis &amp; sikap kerja.</h2>
+          <p class="section-subtitle">
+            Bidang pekerjaan yang biasa saya tangani sehari-hari di IT Support, jaringan, dan administrasi data.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Group 1 -->
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </span>
+              <h3>OS &amp; Perangkat Keras</h3>
+            </div>
+            <ul class="skill-list">
+              <li>Instalasi dan konfigurasi sistem operasi Windows serta Linux</li>
+              <li>Perawatan berkala, pembaruan sistem, dan penanganan gangguan OS</li>
+              <li>Pemasangan serta penggantian komponen perangkat keras PC</li>
+              <li>Pemeriksaan dan perbaikan kendala hardware komputer harian</li>
+            </ul>
+          </div>
+
+          <!-- Group 2 -->
+          <div class="skill-card reveal reveal-delay-1">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                  <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                </svg>
+              </span>
+              <h3>Jaringan Komputer</h3>
+            </div>
+            <ul class="skill-list">
+              <li>Konfigurasi Router MikroTik dan Access Point</li>
+              <li>Instalasi dan penarikan kabel LAN</li>
+              <li>Pembuatan topologi serta pemantauan kestabilan jaringan</li>
+              <li>Penerapan LAN berbasis cloud (ZeroTier) dan Remote Desktop Protocol (RDP)</li>
+            </ul>
+          </div>
+
+          <!-- Group 3 -->
+          <div class="skill-card reveal reveal-delay-2">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </span>
+              <h3>Operasional &amp; Administrasi</h3>
+            </div>
+            <ul class="skill-list">
+              <li>Pengoperasian Microsoft Office untuk laporan dan tata usaha</li>
+              <li>Pengumpulan serta verifikasi data lapangan menggunakan aplikasi BPS</li>
+              <li>Pembuatan materi visual dan konten informasi dengan Canva</li>
+              <li>Dukungan teknisi lapangan ujian berbasis komputer (UTBK, CAT, SPPI)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Soft Skills & Tools Strip -->
+        <div class="skills-footer reveal">
+          <div class="skills-footer-block">
+            <span class="block-label">Softskill</span>
+            <div class="chip-row">
+              <span class="chip chip-blue">Disiplin &amp; Teliti</span>
+              <span class="chip chip-blue">Kerjasama Tim</span>
+              <span class="chip chip-blue">Critical Thinking</span>
+              <span class="chip chip-blue">Problem Solving PC</span>
+              <span class="chip chip-blue">Komunikasi</span>
+              <span class="chip chip-blue">Time Management</span>
+            </div>
+          </div>
+
+          <div class="skills-footer-block">
+            <span class="block-label">Teknologi &amp; Tools</span>
+            <div class="chip-row">
+              <span class="chip">Windows OS</span>
+              <span class="chip">Linux</span>
+              <span class="chip">Windows Server 2019</span>
+              <span class="chip">Router MikroTik</span>
+              <span class="chip">Access Point</span>
+              <span class="chip">ZeroTier</span>
+              <span class="chip">Remote Desktop (RDP)</span>
+              <span class="chip">Kabel LAN</span>
+              <span class="chip">Microsoft Office</span>
+              <span class="chip">Canva</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. EXPERIENCE SECTION (Real CV Experience)
+    ========================================================== -->
+    <section class="section section-border" id="experience">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="section-index">03 — Pengalaman</span>
+            <h2 class="section-title">Riwayat kerja, magang &amp; lapangan.</h2>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="filter-bar" role="tablist" aria-label="Filter pengalaman berdasarkan kategori">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab"
+              aria-selected="true">Semua</button>
+            <button type="button" class="filter-btn" data-filter="itsupport" role="tab" aria-selected="false">IT
+              Support &amp; Network</button>
+            <button type="button" class="filter-btn" data-filter="akademik" role="tab" aria-selected="false">Data &amp;
+              Akademik</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="projectGrid">
+          <!-- Exp 1: BPS Kota Malang -->
+          <article class="exp-card reveal" data-category="akademik">
+            <div class="exp-meta">
+              <span class="exp-category">Data &amp; Lapangan</span>
+              <span class="exp-period">Jun 2026 – Sep 2026</span>
+            </div>
+            <h3 class="exp-title">Mitra Pendataan Sensus Ekonomi 2026</h3>
+            <p class="exp-org">BPS Kota Malang • Petugas Lapangan Sensus (Kontrak)</p>
+            <ul class="exp-bullets">
+              <li>Memetakan persebaran pelaku usaha di wilayah kerja target sesuai jadwal yang ditetapkan.</li>
+              <li>Mengumpulkan, memeriksa ulang, dan mengunggah data harian ke sistem pusat melalui aplikasi pendataan
+                digital BPS.</li>
+              <li>Melakukan wawancara langsung serta pengecekan lapangan untuk memverifikasi kelengkapan data usaha.
+              </li>
+            </ul>
+            <ul class="exp-tags">
+              <li>Pendataan Digital</li>
+              <li>Verifikasi Lapangan</li>
+              <li>Pemetaan Data</li>
+            </ul>
+          </article>
+
+          <!-- Exp 2: BNN Kabupaten Malang -->
+          <article class="exp-card reveal reveal-delay-1" data-category="itsupport">
+            <div class="exp-meta">
+              <span class="exp-category">IT Support &amp; Data</span>
+              <span class="exp-period">Nov 2025 – Mei 2026</span>
+            </div>
+            <h3 class="exp-title">Maganghub Kemnaker Batch II</h3>
+            <p class="exp-org">BNN Kabupaten Malang • Pengolah Data dan Informasi (Intern)</p>
+            <ul class="exp-bullets">
+              <li>Menyusun topologi jaringan baru serta mengonfigurasi perangkat Access Point dan Router MikroTik.</li>
+              <li>Menangani perawatan dan perbaikan gangguan pada komputer Windows maupun jaringan kantor.</li>
+              <li>Mendukung administrasi tata usaha, pembuatan konten Instagram dengan Canva, serta dokumentasi acara
+                Duta Anti Narkoba 2025.</li>
+            </ul>
+            <ul class="exp-tags">
+              <li>MikroTik &amp; AP</li>
+              <li>Topologi Jaringan</li>
+              <li>Windows Support</li>
+              <li>Canva</li>
+            </ul>
+          </article>
+
+          <!-- Exp 3: CV. Interlink Network Indonesia -->
+          <article class="exp-card reveal" data-category="itsupport">
+            <div class="exp-meta">
+              <span class="exp-category">Network</span>
+              <span class="exp-period">Mei 2025 – Nov 2025</span>
+            </div>
+            <h3 class="exp-title">Technical Support (Freelance)</h3>
+            <p class="exp-org">CV. Interlink Network Indonesia</p>
+            <ul class="exp-bullets">
+              <li>Mengonfigurasi perangkat jaringan seperti Access Point dan Router MikroTik sesuai kebutuhan pelanggan.
+              </li>
+              <li>Menangani perawatan perangkat, perbaikan gangguan teknis, serta instalasi sistem operasi Windows.</li>
+              <li>Membantu proses konfigurasi dan penarikan kabel jaringan ke rumah pelanggan.</li>
+            </ul>
+            <ul class="exp-tags">
+              <li>MikroTik</li>
+              <li>Access Point</li>
+              <li>Penarikan Kabel</li>
+              <li>Instalasi Windows</li>
+            </ul>
+          </article>
+
+          <!-- Exp 4: Asisten Laboratorium FTI -->
+          <article class="exp-card reveal reveal-delay-1" data-category="itsupport">
+            <div class="exp-meta">
+              <span class="exp-category">IT Support</span>
+              <span class="exp-period">Des 2021 – Feb 2025</span>
+            </div>
+            <h3 class="exp-title">Asisten Laboratorium (IT Support)</h3>
+            <p class="exp-org">Fakultas Teknologi Informasi • Kontrak</p>
+            <ul class="exp-bullets">
+              <li>Mengelola konfigurasi Access Point dan Router MikroTik, perawatan jaringan, serta instalasi dan
+                pembaruan Windows maupun Linux.</li>
+              <li>Melakukan penggantian komponen perangkat keras dan menangani kendala komputer laboratorium
+                sehari-hari.</li>
+              <li>Bertugas sebagai Teknisi Lapangan pada pelaksanaan UTBK (Mei 2022), CAT (Des 2022), dan SPPI (Mar
+                2025).</li>
+            </ul>
+            <ul class="exp-tags">
+              <li>Windows &amp; Linux</li>
+              <li>Hardware PC</li>
+              <li>Teknisi UTBK/CAT/SPPI</li>
+            </ul>
+          </article>
+
+          <!-- Exp 5: PT. Estetika Sukses Indonesia -->
+          <article class="exp-card reveal" data-category="itsupport">
+            <div class="exp-meta">
+              <span class="exp-category">Network</span>
+              <span class="exp-period">Mar 2024 – Jun 2024</span>
+            </div>
+            <h3 class="exp-title">IT Support (Internship)</h3>
+            <p class="exp-org">PT. Estetika Sukses Indonesia</p>
+            <ul class="exp-bullets">
+              <li>Mengonfigurasi perangkat jaringan Access Point dan Router MikroTik untuk kebutuhan operasional kantor.
+              </li>
+              <li>Memantau kestabilan koneksi, merancang topologi jaringan, dan menangani gangguan jaringan.</li>
+              <li>Melakukan pemeliharaan berkala serta pembaruan sistem operasi Windows.</li>
+            </ul>
+            <ul class="exp-tags">
+              <li>Monitoring Jaringan</li>
+              <li>Topologi Jaringan</li>
+              <li>MikroTik</li>
+              <li>Windows Update</li>
+            </ul>
+          </article>
+
+          <!-- Exp 6: Asisten Dosen FTI -->
+          <article class="exp-card reveal reveal-delay-1" data-category="akademik">
+            <div class="exp-meta">
+              <span class="exp-category">Akademik</span>
+              <span class="exp-period">Mar 2023 – Nov 2024</span>
+            </div>
+            <h3 class="exp-title">Asisten Dosen (Administrasi)</h3>
+            <p class="exp-org">Fakultas Teknologi Informasi • Kontrak</p>
+            <ul class="exp-bullets">
+              <li>Mendampingi mahasiswa selama sesi praktikum berlangsung di laboratorium.</li>
+              <li>Membantu dosen menyiapkan materi dan modul praktikum mata kuliah.</li>
+              <li>Membantu proses rekap dan penilaian tugas maupun ujian mata kuliah.</li>
+            </ul>
+            <ul class="exp-tags">
+              <li>Praktikum</li>
+              <li>Materi Ajar</li>
+              <li>Administrasi</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. EDUCATION SECTION
+    ========================================================== -->
+    <section class="section section-tinted section-border" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">04 — Pendidikan</span>
+          <h2 class="section-title">Riwayat pendidikan.</h2>
+        </div>
+
+        <!-- Education List -->
+        <div class="edu-stack reveal">
+          <div class="education-card">
+            <div class="edu-left">
+              <div class="edu-logo-box">
+                <img src="assets/logo-unmer.png" alt="Logo Universitas Merdeka Malang" class="edu-logo" width="52"
+                  height="52" loading="lazy" />
+              </div>
+              <div class="edu-info">
+                <span class="edu-year">Sep 2021 – Apr 2025</span>
+                <h3>S1 Sistem Informasi</h3>
+                <p class="edu-campus">Universitas Merdeka Malang</p>
+              </div>
+            </div>
+            <div class="edu-right">
+              <p class="edu-score">IPK: <strong>3,83</strong></p>
+              <p class="edu-desc">
+                Selain mengikuti perkuliahan Sistem Informasi, saya aktif membantu operasional
+                laboratorium komputer dan mendampingi praktikum mahasiswa di Fakultas Teknologi Informasi.
+              </p>
+            </div>
+          </div>
+
+          <div class="education-card">
+            <div class="edu-left">
+              <div class="edu-logo-box">
+                <img src="assets/logo-smkn11.png" alt="Logo SMK Negeri 11 Malang" class="edu-logo" width="52"
+                  height="52" loading="lazy" />
+              </div>
+              <div class="edu-info">
+                <span class="edu-year">Jun 2018 – Jun 2021</span>
+                <h3>Rekayasa Perangkat Lunak (RPL)</h3>
+                <p class="edu-campus">SMK Negeri 11 Malang</p>
+              </div>
+            </div>
+            <div class="edu-right">
+              <p class="edu-score">Nilai Rata-Rata: <strong>82,5</strong></p>
+              <p class="edu-desc">
+                Mempelajari dasar rekayasa perangkat lunak, logika pemrograman, perakitan perangkat
+                keras, serta jaringan komputer.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. CERTIFICATIONS & PUBLICATIONS SECTION
+    ========================================================== -->
+    <section class="section section-border" id="credentials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">05 — Sertifikasi &amp; Publikasi</span>
+          <h2 class="section-title">Publikasi ilmiah &amp; sertifikasi.</h2>
+          <p class="section-subtitle">
+            Karya ilmiah yang telah diterbitkan serta sertifikasi di bidang jaringan komputer.
+          </p>
+        </div>
+
+        <div class="credentials-grid reveal">
+          <!-- Publikasi SINTA 4 -->
+          <article class="credential-card credential-card-featured">
+            <div class="credential-top">
+              <span class="credential-type">Publikasi Karya Ilmiah • SINTA 4</span>
+              <span class="credential-date">Januari 2025</span>
+            </div>
+            <h3>Implementasi Local Area Network Berbasis Cloud Dengan Menggunakan ZeroTier dan Remote Desktop Protocol
+              Pada Windows Server 2019</h3>
+            <p class="credential-sub">Studi Kasus: PT. Estetika Sukses Indonesia</p>
+            <div class="credential-footer">
+              <a href="https://ejournal.itn.ac.id/jati/article/view/12713" target="_blank" rel="noopener noreferrer"
+                class="credential-link">
+                <span>Lihat Publikasi</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Sertifikat Maganghub Kemnaker -->
+          <article class="credential-card">
+            <div class="credential-top">
+              <span class="credential-type">Sertifikat Magang</span>
+              <span class="credential-date">Nov 2025 – Mei 2026</span>
+            </div>
+            <h3>Maganghub Kemnaker Batch II</h3>
+            <p class="credential-sub">BNN Kabupaten Malang • Pengolah Data dan Informasi</p>
+            <div class="credential-footer">
+              <a href="https://drive.google.com/file/d/1B2mwdyRVo4-AXllMCyz89vpsapT_wjE-/view?usp=sharing"
+                target="_blank" rel="noopener noreferrer" class="credential-link">
+                <span>Lihat Sertifikat</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Sertifikat ID-NETWORKERS -->
+          <article class="credential-card">
+            <div class="credential-top">
+              <span class="credential-type">Sertifikat Kompetensi</span>
+              <span class="credential-date">November 2025</span>
+            </div>
+            <h3>Jaringan Komputer Dasar</h3>
+            <p class="credential-sub">ID-NETWORKERS</p>
+            <div class="credential-footer">
+              <a href="https://drive.google.com/file/d/1guDBLR2M44eJYyM9Hr2iN1W_d70rzukn/view?usp=sharing"
+                target="_blank" rel="noopener noreferrer" class="credential-link">
+                <span>Lihat Sertifikat</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CONTACT SECTION
+    ========================================================== -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-info">
+            <span class="section-index">06 — Kontak</span>
+            <h2 class="section-title">Hubungi saya.</h2>
+            <p class="contact-lead">
+              Jika ada peluang kerja atau diskusi seputar posisi IT Support dan Technical Support,
+              silakan hubungi saya melalui email, WhatsApp, atau LinkedIn di bawah ini.
+            </p>
+
+            <div class="contact-links">
+              <!-- Email -->
+              <div class="contact-item">
+                <a href="mailto:faizaladitya294@gmail.com" class="contact-link-main">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </span>
+                  <span>
+                    <small>Email</small>
+                    <strong>faizaladitya294@gmail.com</strong>
+                  </span>
+                </a>
+                <button type="button" class="copy-btn" id="copyEmailBtn" data-copy="faizaladitya294@gmail.com"
+                  aria-label="Salin alamat email">
+                  Salin
+                </button>
+              </div>
+
+              <!-- WhatsApp -->
+              <a href="https://wa.me/6283857368821?text=Halo%20Faizal%2C%20saya%20melihat%20portfolio%20IT%20Support%20Anda."
+                target="_blank" rel="noopener noreferrer" class="contact-item contact-item-link">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                      d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                    </path>
+                  </svg>
+                </span>
+                <span>
+                  <small>WhatsApp / Telepon</small>
+                  <strong>0838-5736-8821</strong>
+                </span>
+              </a>
+
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/mochamad-faizal-aditya-pratama" target="_blank"
+                rel="noopener noreferrer" class="contact-item contact-item-link">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </span>
+                <span>
+                  <small>LinkedIn</small>
+                  <strong>linkedin.com/in/mochamad-faizal-aditya-pratama</strong>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Simple Contact Form -->
+          <form class="contact-form" id="contactForm" novalidate>
+            <h3>Kirim Pesan</h3>
+            <div class="form-group">
+              <label for="senderName">Nama</label>
+              <input type="text" id="senderName" name="name" placeholder="Nama lengkap atau perusahaan" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail">Email</label>
+              <input type="email" id="senderEmail" name="email" placeholder="nama@perusahaan.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage">Pesan</label>
+              <textarea id="senderMessage" name="message" rows="4"
+                placeholder="Tulis pesan atau detail peluang kerja di sini..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <span>Kirim Pesan</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <p class="footer-copy">
+        &copy; <span id="currentYear"></span> <strong>Faizal</strong> — Malang, Jawa Timur
+      </p>
+      <a href="#home" class="back-to-top" aria-label="Kembali ke atas">
+        Kembali ke atas ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- Main Script -->
+  <script src="js/script.js?v=9"></script>
+</body>
+
+</html>
