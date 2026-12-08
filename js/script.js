@@ -388,14 +388,22 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     8. Simple Contact Form Validation & Feedback
+     8. Contact Form Validation & FormSubmit AJAX Submission
   ------------------------------------------------------------------------ */
   const contactForm = document.getElementById('contactForm');
   const formFeedback = document.getElementById('formFeedback');
 
   if (contactForm && formFeedback) {
-    contactForm.addEventListener('submit', (e) => {
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const submitBtnText = submitBtn ? submitBtn.querySelector('span') : null;
+
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      // Abaikan jika field honeypot terisi (indikasi bot spam)
+      if (contactForm._honey && contactForm._honey.value) {
+        return;
+      }
 
       const name = contactForm.name.value.trim();
       const email = contactForm.email.value.trim();
@@ -416,10 +424,51 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Simulasi pengiriman pesan (bisa dihubungkan ke Formspree / EmailJS / backend)
-      formFeedback.textContent = `Terima kasih, ${name}! Pesan Anda sudah diterima (mode demo).`;
-      formFeedback.classList.add('success');
-      contactForm.reset();
+      if (window.location.protocol === 'file:') {
+        formFeedback.textContent =
+          'Form membutuhkan server HTTP/HTTPS (localhost atau hosting) untuk mengirim pesan.';
+        formFeedback.classList.add('error');
+        return;
+      }
+
+      // Loading state pada tombol kirim
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitBtnText) submitBtnText.textContent = 'Mengirim...';
+      formFeedback.textContent = 'Sedang mengirim pesan...';
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/techfazditt@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            Nama: name,
+            Email: email,
+            Pesan: message,
+            _subject: 'Pesan Baru dari Portfolio Faizal',
+            _template: 'table',
+          }),
+        });
+
+        const result = await response.json();
+
+        if (response.ok && (result.success === 'true' || result.success === true)) {
+          formFeedback.textContent = `Terima kasih, ${name}! Pesan Anda berhasil terkirim.`;
+          formFeedback.classList.add('success');
+          contactForm.reset();
+        } else {
+          throw new Error(result.message || 'Gagal mengirim pesan.');
+        }
+      } catch {
+        formFeedback.textContent =
+          'Maaf, pesan gagal terkirim. Silakan coba lagi atau kirim langsung ke techfazditt@gmail.com.';
+        formFeedback.classList.add('error');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtnText) submitBtnText.textContent = 'Kirim Pesan';
+      }
     });
   }
 });

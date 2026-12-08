@@ -10,6 +10,7 @@
 
   /* Base Surfaces (Crisp Off-White & Ice Tint) */
   --bg-page: #f9fbfd;
+  --bg-hero: #eaf3fc;
   --bg-tinted: #f2f6fb;
   --bg-surface: #ffffff;
   --bg-surface-soft: #f5f9fd;
@@ -34,10 +35,11 @@
   --blue-soft-strong: #d5e8fa;
   --blue-ink: #1e4e7c;
 
-  /* Subtle Background Pattern Colors */
-  --pattern-line: rgba(74, 144, 212, 0.075);
-  --pattern-dot: rgba(74, 144, 212, 0.12);
-  --hero-glow: rgba(186, 220, 250, 0.42);
+  /* Subtle Background Pattern & Geometric Orb Colors */
+  --pattern-line: rgba(74, 144, 212, 0.06);
+  --orb-primary: rgba(125, 184, 240, 0.34);
+  --orb-secondary: rgba(164, 206, 245, 0.42);
+  --orb-edge: rgba(182, 216, 248, 0.36);
 
   /* Radii & Layout */
   --radius-sm: 8px;
@@ -54,6 +56,7 @@
    ========================================================================== */
 [data-theme="dark"] {
   --bg-page: #0f141c;
+  --bg-hero: #131e2e;
   --bg-tinted: #131a24;
   --bg-surface: #18212d;
   --bg-surface-soft: #1e2938;
@@ -75,9 +78,10 @@
   --blue-soft-strong: rgba(122, 184, 240, 0.22);
   --blue-ink: #b8dcfa;
 
-  --pattern-line: rgba(122, 184, 240, 0.065);
-  --pattern-dot: rgba(122, 184, 240, 0.11);
-  --hero-glow: rgba(74, 144, 212, 0.13);
+  --pattern-line: rgba(122, 184, 240, 0.055);
+  --orb-primary: rgba(122, 184, 240, 0.14);
+  --orb-secondary: rgba(90, 152, 218, 0.16);
+  --orb-edge: rgba(122, 184, 240, 0.09);
 }
 
 /* ==========================================================================
@@ -476,12 +480,12 @@ svg {
 }
 
 /* ==========================================================================
-   HERO SECTION (Clean Editorial + Subtle Architectural Grid Motif)
+   HERO SECTION (Curved Soft Sky-Blue Band + Geometric Orbs)
    ========================================================================== */
 .hero {
   position: relative;
-  padding: 64px 0 84px;
-  background-color: var(--bg-page);
+  padding: 64px 0 108px;
+  background-color: var(--bg-hero);
   overflow: hidden;
 }
 
@@ -493,30 +497,75 @@ svg {
   background-image:
     linear-gradient(to right, var(--pattern-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--pattern-line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 85% 78% at 50% 35%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 35%, #000 35%, transparent 100%);
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  top: -120px;
-  right: -80px;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--hero-glow) 0%, transparent 70%);
-  pointer-events: none;
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 35%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 35%, #000 30%, transparent 100%);
 }
 
 .hero-container {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1fr;
   gap: 44px;
   align-items: center;
+}
+
+/* Gentle SVG Curved Section Dividers */
+.section-curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.section-curve svg {
+  display: block;
+  width: 100%;
+  height: 36px;
+}
+
+.section-curve path {
+  fill: var(--bg-page);
+}
+
+.section-curve-bottom {
+  bottom: -1px;
+}
+
+.section-curve-top {
+  top: -1px;
+}
+
+/* Geometric Soft Orbs behind Hero Summary Card */
+.hero-card-wrap {
+  position: relative;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-orb-lg {
+  width: 150px;
+  height: 150px;
+  top: -26px;
+  right: -24px;
+  background-color: var(--orb-primary);
+}
+
+.hero-orb-sm {
+  width: 68px;
+  height: 68px;
+  bottom: -20px;
+  left: -18px;
+  background-color: var(--orb-secondary);
 }
 
 .availability-tag {
@@ -584,11 +633,13 @@ svg {
 
 /* Hero Summary Card */
 .hero-card {
+  position: relative;
+  z-index: 1;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 24px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 .hero-card-top {
@@ -653,8 +704,30 @@ svg {
 .section-tinted {
   position: relative;
   background-color: var(--bg-tinted);
-  background-image: radial-gradient(var(--pattern-dot) 1px, transparent 1px);
-  background-size: 24px 24px;
+}
+
+/* Subtle geometric edge orb on mid-page Experience section */
+#experience {
+  position: relative;
+  overflow: hidden;
+}
+
+#experience::after {
+  content: '';
+  position: absolute;
+  top: 72px;
+  right: -96px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background-color: var(--orb-edge);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#experience > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .section-border {
@@ -1252,18 +1325,23 @@ svg {
 }
 
 /* ==========================================================================
-   CONTACT SECTION (Clean Soft Sky-Blue Surface)
+   CONTACT SECTION (Curved Soft Sky-Blue Band)
    ========================================================================== */
 .contact-section {
-  background: var(--bg-page);
-  border-top: 1px solid var(--border-subtle);
+  position: relative;
+  padding-top: 112px;
+  background-color: var(--bg-hero);
+  overflow: hidden;
 }
 
 .contact-shell {
-  background: var(--bg-tinted);
+  position: relative;
+  z-index: 2;
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 28px;
+  box-shadow: var(--shadow-sm);
   display: grid;
   grid-template-columns: 1fr;
   gap: 32px;
@@ -1289,7 +1367,7 @@ svg {
   gap: 12px;
   padding: 13px 15px;
   border-radius: var(--radius-md);
-  background: var(--bg-surface);
+  background: var(--bg-surface-soft);
   border: 1px solid var(--border-subtle);
   transition: border-color var(--transition), transform var(--transition);
 }
@@ -1363,7 +1441,7 @@ svg {
 
 /* Contact Form */
 .contact-form {
-  background: var(--bg-surface);
+  background: var(--bg-surface-soft);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 24px;
@@ -1518,7 +1596,15 @@ svg {
   }
 
   .hero {
-    padding: 88px 0 96px;
+    padding: 88px 0 132px;
+  }
+
+  .section-curve svg {
+    height: 54px;
+  }
+
+  .contact-section {
+    padding-top: 128px;
   }
 
   .hero-container {
