@@ -34,6 +34,11 @@
   --blue-soft-strong: #d5e8fa;
   --blue-ink: #1e4e7c;
 
+  /* Subtle Background Pattern Colors */
+  --pattern-line: rgba(74, 144, 212, 0.075);
+  --pattern-dot: rgba(74, 144, 212, 0.12);
+  --hero-glow: rgba(186, 220, 250, 0.42);
+
   /* Radii & Layout */
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -69,6 +74,10 @@
   --blue-soft: rgba(122, 184, 240, 0.14);
   --blue-soft-strong: rgba(122, 184, 240, 0.22);
   --blue-ink: #b8dcfa;
+
+  --pattern-line: rgba(122, 184, 240, 0.065);
+  --pattern-dot: rgba(122, 184, 240, 0.11);
+  --hero-glow: rgba(74, 144, 212, 0.13);
 }
 
 /* ==========================================================================
@@ -467,14 +476,43 @@ svg {
 }
 
 /* ==========================================================================
-   HERO SECTION (Clean Editorial, Soft Sky-Blue Top Wash)
+   HERO SECTION (Clean Editorial + Subtle Architectural Grid Motif)
    ========================================================================== */
 .hero {
+  position: relative;
   padding: 64px 0 84px;
   background-color: var(--bg-page);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--pattern-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pattern-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 78% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 35%, #000 35%, transparent 100%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--hero-glow) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .hero-container {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr;
   gap: 44px;
@@ -613,7 +651,10 @@ svg {
 }
 
 .section-tinted {
-  background: var(--bg-tinted);
+  position: relative;
+  background-color: var(--bg-tinted);
+  background-image: radial-gradient(var(--pattern-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .section-border {
