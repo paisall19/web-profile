@@ -183,7 +183,8 @@ svg {
   transform: translateX(3px);
 }
 
-.btn:hover .icon-download {
+.btn:hover .icon-download,
+.btn:hover .icon-arrow-down {
   transform: translateY(2px);
 }
 
@@ -783,15 +784,17 @@ svg {
 }
 
 .about-photo {
-  max-width: 240px;
+  width: 100%;
+  max-width: 256px;
+  margin: 0 auto;
 }
 
 .photo-frame {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: var(--blue-soft);
-  box-shadow: var(--shadow-sm);
+  padding: 8px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 2px solid var(--blue-soft-strong);
+  box-shadow: 0 0 0 4px var(--blue-soft), var(--shadow-md);
 }
 
 .profile-photo {
@@ -799,6 +802,7 @@ svg {
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: top center;
+  border-radius: 10px;
 }
 
 .photo-note {
@@ -1514,10 +1518,8 @@ svg {
 
 .footer-container {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: center;
   text-align: center;
 }
 
@@ -1529,17 +1531,6 @@ svg {
 .footer-copy strong {
   color: var(--text-primary);
   font-weight: 600;
-}
-
-.back-to-top {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--blue);
-  transition: opacity var(--transition);
-}
-
-.back-to-top:hover {
-  opacity: 0.78;
 }
 
 /* ==========================================================================
@@ -1575,11 +1566,6 @@ svg {
   .cards-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  .footer-container {
-    flex-direction: row;
-    text-align: left;
-  }
 }
 
 @media (min-width: 860px) {
@@ -1613,8 +1599,12 @@ svg {
   }
 
   .about-grid {
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: 256px 1fr;
     gap: 48px;
+  }
+
+  .about-photo {
+    margin: 0;
   }
 
   .skills-grid {

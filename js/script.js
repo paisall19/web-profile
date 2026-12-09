@@ -165,9 +165,17 @@ document.addEventListener('DOMContentLoaded', () => {
       activeScrollAnimation = null;
     }
 
-    const navOffset = navbar ? navbar.offsetHeight + 12 : 86;
+    const navOffset = (navbar ? navbar.offsetHeight : 70) + 20;
     const startY = window.scrollY;
-    const targetY = Math.max(0, targetEl.getBoundingClientRect().top + startY - navOffset);
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    let rawTargetY = 0;
+    if (targetEl.id !== 'home') {
+      const contentEl = targetEl.querySelector('.container') || targetEl;
+      rawTargetY = contentEl.getBoundingClientRect().top + startY - navOffset;
+    }
+
+    const targetY = Math.min(maxScroll, Math.max(0, rawTargetY));
     const distance = targetY - startY;
 
     if (Math.abs(distance) < 4) return;
