@@ -452,11 +452,12 @@ document.addEventListener('DOMContentLoaded', () => {
             Accept: 'application/json',
           },
           body: JSON.stringify({
-            Nama: name,
-            Email: email,
-            Pesan: message,
+            name,
+            email,
+            message,
             _subject: 'Pesan Baru dari Portfolio Faizal',
             _template: 'table',
+            _captcha: 'false',
           }),
         });
 
@@ -469,9 +470,12 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           throw new Error(result.message || 'Gagal mengirim pesan.');
         }
-      } catch {
-        formFeedback.textContent =
-          'Maaf, pesan gagal terkirim. Silakan coba lagi atau kirim langsung ke techfazditt@gmail.com.';
+      } catch (error) {
+        const errorMessage =
+          error instanceof Error && error.message && error.message !== 'Failed to fetch'
+            ? error.message
+            : 'Maaf, pesan gagal terkirim. Silakan coba lagi atau kirim langsung ke techfazditt@gmail.com.';
+        formFeedback.textContent = errorMessage;
         formFeedback.classList.add('error');
       } finally {
         if (submitBtn) submitBtn.disabled = false;
