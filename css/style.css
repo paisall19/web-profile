@@ -1415,10 +1415,10 @@ svg {
   color: var(--text-muted);
 }
 
-.contact-item strong {
+.contact-item .contact-value {
   display: block;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--text-primary);
   word-break: break-word;
 }
