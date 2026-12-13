@@ -15,6 +15,10 @@
   --bg-surface: #ffffff;
   --bg-surface-soft: #f5f9fd;
   --bg-nav: rgba(249, 251, 253, 0.84);
+  --bg-nav-hero: rgba(234, 243, 252, 0.84);
+  --bg-nav-tinted: rgba(242, 246, 251, 0.84);
+  --bg-nav-page: rgba(249, 251, 253, 0.84);
+  --nav-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
 
   /* Ink & Text */
   --text-primary: #141d29;
@@ -61,6 +65,10 @@
   --bg-surface: #18212d;
   --bg-surface-soft: #1e2938;
   --bg-nav: rgba(15, 20, 28, 0.85);
+  --bg-nav-hero: rgba(19, 30, 46, 0.84);
+  --bg-nav-tinted: rgba(19, 26, 36, 0.84);
+  --bg-nav-page: rgba(15, 20, 28, 0.84);
+  --nav-sheen: linear-gradient(180deg, rgba(122, 184, 240, 0.09) 0%, rgba(122, 184, 240, 0) 100%);
 
   --text-primary: #ecf2f9;
   --text-secondary: #a5b5c8;
@@ -101,7 +109,7 @@ html {
 
 /* Smooth synchronized transition when switching Light <-> Dark Mode */
 html.theme-transitioning,
-html.theme-transitioning *,
+html.theme-transitioning *:not(.theme-toggle):not(.theme-toggle *),
 html.theme-transitioning *::before,
 html.theme-transitioning *::after {
   transition: background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
@@ -267,27 +275,63 @@ svg {
    NAVIGATION BAR (Sticky + Blur + Sliding Indicator)
    ========================================================================== */
 .navbar {
+  --nav-bg-current: var(--bg-nav-hero);
   position: sticky;
   top: 0;
   z-index: 100;
   height: var(--nav-height);
-  background: var(--bg-nav);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-hero);
   border-bottom: 1px solid transparent;
-  transition: border-color var(--transition), background-color var(--transition);
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar[data-nav-surface="hero"] {
+  --nav-bg-current: var(--bg-nav-hero);
+}
+
+.navbar[data-nav-surface="tinted"] {
+  --nav-bg-current: var(--bg-nav-tinted);
+}
+
+.navbar[data-nav-surface="page"] {
+  --nav-bg-current: var(--bg-nav-page);
 }
 
 .navbar.scrolled {
-  border-bottom-color: var(--border-subtle);
+  background-color: transparent;
+  pointer-events: none;
 }
 
-.nav-container {
-  height: 100%;
+.navbar .nav-container {
+  position: relative;
+  height: 58px;
+  width: calc(100% - 24px);
+  max-width: var(--container-max);
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  pointer-events: auto;
+  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar.scrolled .nav-container {
+  background-color: var(--nav-bg-current);
+  background-image: var(--nav-sheen);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .nav-brand {
@@ -418,21 +462,56 @@ svg {
   gap: 10px;
 }
 
-/* Theme Icon Smooth Rotate + Crossfade */
+/* Theme Icon Smooth Rotate + Spring Pop + Ripple */
 .theme-toggle {
   position: relative;
   overflow: hidden;
+  transition: background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-toggle:active {
+  transform: scale(0.9);
+}
+
+.theme-toggle.is-toggling {
+  animation: themeTogglePop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes themeTogglePop {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(74, 144, 212, 0.35);
+  }
+  30% {
+    transform: scale(0.86);
+    box-shadow: 0 0 0 4px rgba(74, 144, 212, 0.22);
+  }
+  70% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 8px rgba(74, 144, 212, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(74, 144, 212, 0);
+  }
 }
 
 .theme-toggle svg {
   position: absolute;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.32s ease;
+  will-change: transform, opacity;
+  transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.32s ease,
+    color 0.38s ease,
+    stroke 0.38s ease;
 }
 
 .theme-toggle .icon-sun {
   opacity: 0;
-  transform: rotate(-75deg) scale(0.55);
+  transform: rotate(-110deg) scale(0.4);
 }
 
 .theme-toggle .icon-moon {
@@ -447,7 +526,7 @@ svg {
 
 [data-theme="dark"] .theme-toggle .icon-moon {
   opacity: 0;
-  transform: rotate(75deg) scale(0.55);
+  transform: rotate(110deg) scale(0.4);
 }
 
 /* Mobile Menu Button */
@@ -460,9 +539,9 @@ svg {
   flex-direction: column;
   align-items: stretch;
   position: absolute;
-  top: calc(var(--nav-height) + 8px);
-  left: 16px;
-  right: 16px;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
   padding: 12px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -1095,7 +1174,7 @@ svg {
   color: var(--blue-ink);
   background: var(--blue-soft);
   padding: 4px 10px;
-  border-radius: var(--radius-pill);
+  border-radius: 6px;
 }
 
 .exp-period {

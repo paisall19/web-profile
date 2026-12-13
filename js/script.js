@@ -35,11 +35,34 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let themeTransitionTimer = null;
+  let themeToggleAnimTimer = null;
 
   if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
+    themeToggle.addEventListener('click', (e) => {
       const currentTheme = htmlEl.getAttribute('data-theme') || 'light';
       const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+      // Animasi pop + ripple pada tombol dark/light mode
+      themeToggle.classList.remove('is-toggling');
+      void themeToggle.offsetWidth;
+      themeToggle.classList.add('is-toggling');
+      clearTimeout(themeToggleAnimTimer);
+      themeToggleAnimTimer = setTimeout(() => {
+        themeToggle.classList.remove('is-toggling');
+      }, 500);
+
+      const rect = themeToggle.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'nav-ripple';
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      const clickX = e && e.clientX ? e.clientX - rect.left : rect.width / 2;
+      const clickY = e && e.clientY ? e.clientY - rect.top : rect.height / 2;
+      ripple.style.left = `${clickX - size / 2}px`;
+      ripple.style.top = `${clickY - size / 2}px`;
+      themeToggle.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 580);
 
       // Aktifkan transisi warna serempak di seluruh elemen agar tidak kaku
       htmlEl.classList.add('theme-transitioning');
@@ -250,12 +273,36 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------------
      4b. Sticky Navbar Shadow & Active Link Highlight
   ------------------------------------------------------------------------ */
+  const updateNavSurface = (scrollY) => {
+    if (!navbar) return;
+    const probeY = scrollY + (navbar.offsetHeight || 70) * 0.55;
+    let surface = 'hero';
+
+    sections.forEach((section) => {
+      const top = section.offsetTop;
+      const bottom = top + section.offsetHeight;
+      if (probeY >= top && probeY < bottom) {
+        if (section.classList.contains('hero') || section.classList.contains('contact-section')) {
+          surface = 'hero';
+        } else if (section.classList.contains('section-tinted')) {
+          surface = 'tinted';
+        } else {
+          surface = 'page';
+        }
+      }
+    });
+
+    navbar.setAttribute('data-nav-surface', surface);
+  };
+
   const updateNavOnScroll = () => {
     const scrollY = window.scrollY;
 
     if (navbar) {
       navbar.classList.toggle('scrolled', scrollY > 12);
     }
+
+    updateNavSurface(scrollY);
 
     if (isProgrammaticScroll) return;
 
