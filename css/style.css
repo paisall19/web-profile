@@ -1,100 +1,74 @@
-/* ==========================================================================
-   PORTFOLIO SOFT SKY BLUE — STYLE.CSS
-   Editorial, restrained, clean soft UI (Light & Soft Dark Mode)
-   ========================================================================== */
-
 :root {
-  /* Typography */
   --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Base Surfaces (Crisp Off-White & Ice Tint) */
   --bg-page: #f9fbfd;
   --bg-hero: #eaf3fc;
   --bg-tinted: #f2f6fb;
   --bg-surface: #ffffff;
   --bg-surface-soft: #f5f9fd;
-  --bg-nav: rgba(249, 251, 253, 0.84);
-  --bg-nav-hero: rgba(234, 243, 252, 0.84);
-  --bg-nav-tinted: rgba(242, 246, 251, 0.84);
-  --bg-nav-page: rgba(249, 251, 253, 0.84);
+  --bg-nav: rgba(249, 251, 253, 0.88);
+  --bg-nav-hero: rgba(234, 243, 252, 0.88);
+  --bg-nav-tinted: rgba(242, 246, 251, 0.88);
+  --bg-nav-page: rgba(249, 251, 253, 0.88);
   --nav-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
 
-  /* Ink & Text */
   --text-primary: #141d29;
   --text-secondary: #4a596c;
-  --text-muted: #76879c;
+  --text-muted: #526275;
 
-  /* Borders & Subtle Shadows */
   --border-subtle: #e4edf5;
-  --border-strong: #cddceb;
+  --border-strong: #c5d6e8;
   --shadow-xs: 0 1px 2px rgba(20, 29, 41, 0.04);
-  --shadow-sm: 0 4px 16px rgba(20, 29, 41, 0.045);
-  --shadow-md: 0 12px 28px rgba(20, 29, 41, 0.07);
+  --shadow-sm: 0 4px 16px rgba(20, 29, 41, 0.05);
+  --shadow-md: 0 10px 26px rgba(20, 29, 41, 0.08);
 
-  /* Soft Sky Blue Accent System */
-  --blue: #4a90d4;
-  --blue-hover: #397ec2;
+  --blue: #2563a6;
+  --blue-hover: #1d508a;
   --blue-soft: #e7f2fc;
-  --blue-soft-strong: #d5e8fa;
+  --blue-soft-strong: #cfe3f7;
   --blue-ink: #1e4e7c;
+  --error-text: #b42323;
 
-  /* Subtle Background Pattern & Geometric Orb Colors */
-  --pattern-line: rgba(74, 144, 212, 0.06);
-  --orb-primary: rgba(125, 184, 240, 0.34);
-  --orb-secondary: rgba(164, 206, 245, 0.42);
-  --orb-edge: rgba(182, 216, 248, 0.36);
-
-  /* Radii & Layout */
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 18px;
   --radius-pill: 999px;
   --container-max: 1080px;
   --nav-height: 70px;
-  --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 0.2s ease;
 }
 
-/* ==========================================================================
-   SOFT DARK MODE
-   ========================================================================== */
 [data-theme="dark"] {
   --bg-page: #0f141c;
   --bg-hero: #131e2e;
   --bg-tinted: #131a24;
   --bg-surface: #18212d;
   --bg-surface-soft: #1e2938;
-  --bg-nav: rgba(15, 20, 28, 0.85);
-  --bg-nav-hero: rgba(19, 30, 46, 0.84);
-  --bg-nav-tinted: rgba(19, 26, 36, 0.84);
-  --bg-nav-page: rgba(15, 20, 28, 0.84);
-  --nav-sheen: linear-gradient(180deg, rgba(122, 184, 240, 0.09) 0%, rgba(122, 184, 240, 0) 100%);
+  --bg-nav: rgba(15, 20, 28, 0.88);
+  --bg-nav-hero: rgba(19, 30, 46, 0.88);
+  --bg-nav-tinted: rgba(19, 26, 36, 0.88);
+  --bg-nav-page: rgba(15, 20, 28, 0.88);
+  --nav-sheen: linear-gradient(180deg, rgba(122, 184, 240, 0.08) 0%, rgba(122, 184, 240, 0) 100%);
 
   --text-primary: #ecf2f9;
   --text-secondary: #a5b5c8;
-  --text-muted: #77899f;
+  --text-muted: #93a4b8;
 
-  --border-subtle: rgba(236, 242, 249, 0.08);
-  --border-strong: rgba(236, 242, 249, 0.16);
+  --border-subtle: rgba(236, 242, 249, 0.1);
+  --border-strong: rgba(236, 242, 249, 0.2);
   --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.24);
   --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.36);
 
   --blue: #7ab8f0;
   --blue-hover: #90c5f4;
-  --blue-soft: rgba(122, 184, 240, 0.14);
-  --blue-soft-strong: rgba(122, 184, 240, 0.22);
+  --blue-soft: rgba(122, 184, 240, 0.15);
+  --blue-soft-strong: rgba(122, 184, 240, 0.26);
   --blue-ink: #b8dcfa;
-
-  --pattern-line: rgba(122, 184, 240, 0.055);
-  --orb-primary: rgba(122, 184, 240, 0.14);
-  --orb-secondary: rgba(90, 152, 218, 0.16);
-  --orb-edge: rgba(122, 184, 240, 0.09);
+  --error-text: #f58a8a;
 }
 
-/* ==========================================================================
-   BASE & RESET
-   ========================================================================== */
 *,
 *::before,
 *::after {
@@ -107,7 +81,7 @@ html {
   scroll-padding-top: calc(var(--nav-height) + 16px);
 }
 
-/* Smooth synchronized transition when switching Light <-> Dark Mode */
+/* Synchronized color transition when toggling light and dark mode */
 html.theme-transitioning,
 html.theme-transitioning *:not(.theme-toggle):not(.theme-toggle *),
 html.theme-transitioning *::before,
@@ -135,7 +109,7 @@ h1, h2, h3, h4 {
   font-family: var(--font-heading);
   color: var(--text-primary);
   line-height: 1.24;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 a {
@@ -150,9 +124,58 @@ textarea {
   color: inherit;
 }
 
+/* Base interactive cursor and keyboard focus affordances */
+a[href],
+button:not(:disabled),
+summary,
+select,
+label[for],
+[role="tab"] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
 img,
 svg {
   display: block;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--blue);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .skip-link {
+  color: #0e1621;
+}
+
+.skip-link:focus {
+  top: 12px;
 }
 
 .container {
@@ -162,23 +185,27 @@ svg {
   padding: 0 20px;
 }
 
-/* ==========================================================================
-   BUTTONS
-   ========================================================================== */
+/* Buttons */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 22px;
+  min-height: 44px;
+  padding: 10px 20px;
   border-radius: var(--radius-sm);
   font-family: var(--font-heading);
   font-size: 0.92rem;
   font-weight: 600;
   border: 1px solid transparent;
-  cursor: pointer;
-  transition: transform var(--transition), background-color var(--transition),
-    border-color var(--transition), box-shadow var(--transition), color var(--transition);
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .btn svg {
@@ -187,12 +214,12 @@ svg {
   transition: transform var(--transition);
 }
 
-.btn:hover svg {
-  transform: translateX(3px);
+.btn:hover:not(:disabled) svg {
+  transform: translateX(2px);
 }
 
-.btn:hover .icon-download,
-.btn:hover .icon-arrow-down {
+.btn:hover:not(:disabled) .icon-download,
+.btn:hover:not(:disabled) .icon-arrow-down {
   transform: translateY(2px);
 }
 
@@ -202,42 +229,37 @@ svg {
   border-color: var(--blue-soft-strong);
 }
 
-.btn-soft:hover {
+.btn-soft:hover:not(:disabled) {
   background-color: var(--blue-soft-strong);
-  transform: translateY(-1px);
 }
 
 .btn-primary {
   background-color: var(--blue);
   color: #ffffff;
-  box-shadow: 0 2px 10px rgba(74, 144, 212, 0.22);
 }
 
 [data-theme="dark"] .btn-primary {
   color: #0e1621;
-  box-shadow: 0 2px 12px rgba(122, 184, 240, 0.16);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background-color: var(--blue-hover);
-  transform: translateY(-1px);
 }
 
 .btn-secondary {
   background-color: var(--bg-surface);
   color: var(--text-primary);
   border-color: var(--border-strong);
-  box-shadow: var(--shadow-xs);
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover:not(:disabled) {
   background-color: var(--blue-soft);
   border-color: var(--blue-soft-strong);
   color: var(--blue-ink);
-  transform: translateY(-1px);
 }
 
 .btn-sm {
+  min-height: 40px;
   padding: 8px 16px;
   font-size: 0.86rem;
 }
@@ -247,16 +269,15 @@ svg {
 }
 
 .icon-btn {
-  width: 38px;
-  height: 38px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--text-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
   transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
@@ -266,14 +287,16 @@ svg {
   border-color: var(--blue-soft-strong);
 }
 
+.icon-btn:active {
+  transform: translateY(1px);
+}
+
 .icon-btn svg {
   width: 18px;
   height: 18px;
 }
 
-/* ==========================================================================
-   NAVIGATION BAR (Sticky + Blur + Sliding Indicator)
-   ========================================================================== */
+/* Sticky navigation bar */
 .navbar {
   --nav-bg-current: var(--bg-nav-hero);
   position: sticky;
@@ -284,7 +307,7 @@ svg {
   align-items: center;
   background-color: var(--bg-hero);
   border-bottom: 1px solid transparent;
-  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.25s ease;
 }
 
 .navbar[data-nav-surface="hero"] {
@@ -309,20 +332,18 @@ svg {
   height: 58px;
   width: calc(100% - 24px);
   max-width: var(--container-max);
-  padding: 0 20px;
+  padding: 0 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   border: 1px solid transparent;
   border-radius: 12px;
   background-color: transparent;
   background-image: none;
   box-shadow: none;
   pointer-events: auto;
-  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .navbar.scrolled .nav-container {
@@ -338,6 +359,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1rem;
@@ -353,10 +375,6 @@ svg {
   flex-shrink: 0;
 }
 
-.brand-text span {
-  color: var(--blue);
-}
-
 .nav-menu {
   position: relative;
   display: none;
@@ -364,7 +382,6 @@ svg {
   gap: 4px;
 }
 
-/* Sliding soft sky-blue indicator behind active nav link */
 .nav-indicator {
   position: absolute;
   top: 0;
@@ -389,7 +406,7 @@ svg {
   position: relative;
   z-index: 1;
   overflow: hidden;
-  padding: 7px 14px;
+  padding: 8px 14px;
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
   font-weight: 500;
@@ -399,7 +416,7 @@ svg {
 
 .nav-link:hover {
   color: var(--blue-ink);
-  background: rgba(74, 144, 212, 0.08);
+  background: rgba(37, 99, 166, 0.08);
 }
 
 .nav-link.active {
@@ -418,7 +435,8 @@ svg {
 }
 
 .nav-link.is-clicked,
-.nav-cta.is-clicked {
+.nav-cta.is-clicked,
+.btn.is-clicked {
   animation: navPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -429,7 +447,6 @@ svg {
   100% { transform: scale(1); }
 }
 
-/* Soft click ripple inside navbar buttons */
 .nav-cta {
   display: none;
   position: relative;
@@ -439,13 +456,14 @@ svg {
 .nav-ripple {
   position: absolute;
   border-radius: 50%;
-  background: rgba(74, 144, 212, 0.28);
+  background: rgba(37, 99, 166, 0.26);
   transform: scale(0);
   animation: rippleExpand 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   pointer-events: none;
 }
 
-.nav-cta .nav-ripple {
+.nav-cta .nav-ripple,
+.btn-primary .nav-ripple {
   background: rgba(255, 255, 255, 0.35);
 }
 
@@ -462,7 +480,6 @@ svg {
   gap: 10px;
 }
 
-/* Theme Icon Smooth Rotate + Spring Pop + Ripple */
 .theme-toggle {
   position: relative;
   overflow: hidden;
@@ -484,19 +501,19 @@ svg {
 @keyframes themeTogglePop {
   0% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(74, 144, 212, 0.35);
+    box-shadow: 0 0 0 0 rgba(37, 99, 166, 0.35);
   }
   30% {
     transform: scale(0.86);
-    box-shadow: 0 0 0 4px rgba(74, 144, 212, 0.22);
+    box-shadow: 0 0 0 4px rgba(37, 99, 166, 0.22);
   }
   70% {
     transform: scale(1.08);
-    box-shadow: 0 0 0 8px rgba(74, 144, 212, 0);
+    box-shadow: 0 0 0 8px rgba(37, 99, 166, 0);
   }
   100% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(74, 144, 212, 0);
+    box-shadow: 0 0 0 0 rgba(37, 99, 166, 0);
   }
 }
 
@@ -529,57 +546,59 @@ svg {
   transform: rotate(110deg) scale(0.4);
 }
 
-/* Mobile Menu Button */
-.mobile-toggle .icon-close { display: none; }
-.mobile-toggle[aria-expanded="true"] .icon-menu { display: none; }
-.mobile-toggle[aria-expanded="true"] .icon-close { display: block; }
+.mobile-toggle {
+  width: auto;
+  padding: 0 12px;
+  gap: 6px;
+}
+
+.mobile-toggle-label {
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.mobile-toggle .icon-close {
+  display: none;
+}
+
+.mobile-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.mobile-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
 
 .nav-menu.open {
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  gap: 4px;
   position: absolute;
   top: calc(100% + 10px);
   left: 0;
   right: 0;
   padding: 12px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
-  animation: fadeSlideDown 0.2s ease;
 }
 
 .nav-menu.open .nav-link {
-  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
 }
 
-@keyframes fadeSlideDown {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ==========================================================================
-   HERO SECTION (Curved Soft Sky-Blue Band + Geometric Orbs)
-   ========================================================================== */
+/* Hero section */
 .hero {
   position: relative;
-  padding: 64px 0 108px;
+  padding: 48px 0 88px;
   background-color: var(--bg-hero);
   overflow: hidden;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--pattern-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--pattern-line) 1px, transparent 1px);
-  background-size: 52px 52px;
-  mask-image: radial-gradient(ellipse 85% 80% at 50% 35%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 35%, #000 30%, transparent 100%);
 }
 
 .hero-container {
@@ -587,11 +606,10 @@ svg {
   z-index: 2;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 44px;
+  gap: 36px;
   align-items: center;
 }
 
-/* Gentle SVG Curved Section Dividers */
 .section-curve {
   position: absolute;
   left: 0;
@@ -620,57 +638,8 @@ svg {
   top: -1px;
 }
 
-/* Geometric Soft Orbs behind Hero Summary Card */
-.hero-card-wrap {
-  position: relative;
-}
-
-.hero-orb {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.hero-orb-lg {
-  width: 150px;
-  height: 150px;
-  top: -26px;
-  right: -24px;
-  background-color: var(--orb-primary);
-}
-
-.hero-orb-sm {
-  width: 68px;
-  height: 68px;
-  bottom: -20px;
-  left: -18px;
-  background-color: var(--orb-secondary);
-}
-
-.availability-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--blue-soft);
-  border: 1px solid var(--blue-soft-strong);
-  color: var(--blue-ink);
-  font-size: 0.82rem;
-  font-weight: 600;
-  margin-bottom: 22px;
-}
-
-.availability-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--blue);
-}
-
 .hero-title {
-  font-size: clamp(2.15rem, 4.8vw, 3.35rem);
+  font-size: clamp(2rem, 4.8vw, 3.25rem);
   font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 12px;
@@ -678,7 +647,7 @@ svg {
 
 .hero-greeting {
   display: block;
-  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  font-size: clamp(1rem, 1.8vw, 1.16rem);
   font-weight: 600;
   color: var(--text-secondary);
   letter-spacing: -0.01em;
@@ -694,7 +663,7 @@ svg {
 }
 
 .role-sep {
-  color: var(--border-strong);
+  color: var(--text-muted);
   margin: 0 6px;
 }
 
@@ -711,15 +680,14 @@ svg {
   gap: 12px;
 }
 
-/* Hero Summary Card */
 .hero-card {
   position: relative;
   z-index: 1;
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 24px;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .hero-card-top {
@@ -727,20 +695,20 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 16px;
+  padding-bottom: 14px;
   margin-bottom: 16px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .card-kicker {
   font-family: var(--font-heading);
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .card-badge {
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--blue-ink);
   background: var(--blue-soft);
@@ -761,53 +729,24 @@ svg {
 }
 
 .spec-row dt {
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
 }
 
 .spec-row dd {
-  font-size: 0.92rem;
+  font-size: 0.93rem;
   font-weight: 500;
   color: var(--text-primary);
 }
 
-/* ==========================================================================
-   SECTIONS COMMON (Left-Aligned Editorial Headers)
-   ========================================================================== */
+/* Shared section layout */
 .section {
-  padding: 84px 0;
+  padding: 56px 0;
 }
 
 .section-tinted {
-  position: relative;
   background-color: var(--bg-tinted);
-}
-
-/* Subtle geometric edge orb on mid-page Experience section */
-#experience {
-  position: relative;
-  overflow: hidden;
-}
-
-#experience::after {
-  content: '';
-  position: absolute;
-  top: 72px;
-  right: -96px;
-  width: 210px;
-  height: 210px;
-  border-radius: 50%;
-  background-color: var(--orb-edge);
-  pointer-events: none;
-  z-index: 0;
-}
-
-#experience > .container {
-  position: relative;
-  z-index: 1;
 }
 
 .section-border {
@@ -816,33 +755,20 @@ svg {
 
 .section-header {
   max-width: 640px;
-  margin-bottom: 42px;
-}
-
-.section-header-row {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
   margin-bottom: 36px;
-}
-
-.section-header-row .section-header {
-  margin-bottom: 0;
 }
 
 .section-index {
   display: inline-block;
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--blue);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .section-title {
-  font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+  font-size: clamp(1.55rem, 3.2vw, 2.1rem);
   font-weight: 700;
   margin-bottom: 10px;
 }
@@ -852,9 +778,7 @@ svg {
   color: var(--text-secondary);
 }
 
-/* ==========================================================================
-   ABOUT SECTION
-   ========================================================================== */
+/* About section */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -872,22 +796,17 @@ svg {
   padding: 8px;
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
-  border: 2px solid var(--blue-soft-strong);
-  box-shadow: 0 0 0 4px var(--blue-soft), var(--shadow-md);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
 }
 
 .profile-photo {
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: top center;
   border-radius: 10px;
-}
-
-.photo-note {
-  margin-top: 10px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
 }
 
 .about-lead {
@@ -901,81 +820,42 @@ svg {
   margin-bottom: 14px;
 }
 
-.about-body strong {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
 .about-pillars {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 18px;
   margin-top: 26px;
   padding-top: 24px;
   border-top: 1px solid var(--border-subtle);
 }
 
-.pillar-item h4 {
-  font-size: 0.96rem;
-  margin-bottom: 4px;
+.pillar-item h3 {
+  font-size: 0.98rem;
+  margin-bottom: 6px;
 }
 
 .pillar-item p {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
   margin-bottom: 0;
 }
 
-/* ==========================================================================
-   SKILLS SECTION (Structured Cards, No Arbitrary Percentages)
-   ========================================================================== */
-.skills-grid {
+/* Skills section: borderless editorial columns */
+.skills-columns {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
-  margin-bottom: 24px;
+  gap: 28px;
+  margin-bottom: 32px;
 }
 
-.skill-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 24px;
-  box-shadow: var(--shadow-xs);
-  transition: border-color var(--transition), box-shadow var(--transition);
+.skill-col {
+  padding-top: 18px;
+  border-top: 2px solid var(--border-strong);
 }
 
-.skill-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-sm);
-}
-
-.skill-card-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.skill-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--blue-soft);
-  color: var(--blue-ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.skill-icon svg {
-  width: 19px;
-  height: 19px;
-}
-
-.skill-card-head h3 {
-  font-size: 1.04rem;
+.skill-col h3 {
+  font-size: 1.06rem;
+  margin-bottom: 14px;
 }
 
 .skill-list {
@@ -988,7 +868,7 @@ svg {
 .skill-list li {
   position: relative;
   padding-left: 16px;
-  font-size: 0.91rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
 }
 
@@ -1004,10 +884,8 @@ svg {
 }
 
 .skills-footer {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 24px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-subtle);
   display: grid;
   grid-template-columns: 1fr;
   gap: 22px;
@@ -1016,10 +894,8 @@ svg {
 .block-label {
   display: block;
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--text-muted);
   margin-bottom: 12px;
 }
@@ -1035,18 +911,11 @@ svg {
   align-items: center;
   padding: 6px 12px;
   border-radius: var(--radius-sm);
-  background: var(--bg-surface-soft);
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
-}
-
-.chip:hover {
-  border-color: var(--blue-soft-strong);
-  background: var(--blue-soft);
-  color: var(--blue-ink);
 }
 
 .chip-blue {
@@ -1055,121 +924,38 @@ svg {
   color: var(--blue-ink);
 }
 
-/* ==========================================================================
-   EXPERIENCE / PROJECTS SECTION
-   ========================================================================== */
-.filter-bar {
-  position: relative;
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 4px;
-  background: var(--bg-tinted);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  align-self: flex-start;
-}
-
-/* Sliding indicator inside Experience filter bar */
-.filter-indicator {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 7px;
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-xs);
-  border: 1px solid var(--border-subtle);
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.2s ease;
-}
-
-.filter-btn {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  padding: 7px 14px;
-  border-radius: 7px;
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.filter-btn:active {
-  transform: scale(0.96);
-}
-
-.filter-btn.is-clicked {
-  animation: navPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.filter-btn:hover {
-  color: var(--text-primary);
-}
-
-.filter-btn.active {
-  color: var(--blue-ink);
-}
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-
-.exp-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 24px;
+/* Experience section: chronological timeline */
+.exp-timeline {
   display: flex;
   flex-direction: column;
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  gap: 16px;
 }
 
-.exp-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--blue-soft-strong);
+.exp-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
 }
 
-.exp-card.is-hidden {
-  display: none;
-}
-
-.exp-card.is-entering {
-  animation: cardFilterIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes cardFilterIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.exp-meta {
+.exp-aside {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 10px;
+}
+
+.exp-period {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .exp-category {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--blue-ink);
   background: var(--blue-soft);
@@ -1177,28 +963,16 @@ svg {
   border-radius: 6px;
 }
 
-.exp-period {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
 .exp-title {
-  font-size: 1.12rem;
+  font-size: 1.14rem;
   margin-bottom: 4px;
 }
 
 .exp-org {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--blue);
   margin-bottom: 12px;
-}
-
-.exp-desc {
-  font-size: 0.92rem;
-  color: var(--text-secondary);
-  margin-bottom: 20px;
-  flex-grow: 1;
 }
 
 .exp-bullets {
@@ -1206,23 +980,22 @@ svg {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 20px;
-  flex-grow: 1;
+  margin-bottom: 16px;
 }
 
 .exp-bullets li {
   position: relative;
   padding-left: 15px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
-  line-height: 1.58;
+  line-height: 1.6;
 }
 
 .exp-bullets li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 9px;
+  top: 10px;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -1234,22 +1007,19 @@ svg {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .exp-tags li {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 500;
   padding: 4px 10px;
   border-radius: 6px;
   background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
 }
 
-/* ==========================================================================
-   EDUCATION, ACHIEVEMENT & CERTIFICATION SECTION
-   ========================================================================== */
+/* Education section */
 .edu-stack {
   display: flex;
   flex-direction: column;
@@ -1260,7 +1030,7 @@ svg {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 26px;
+  padding: 24px;
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
@@ -1276,7 +1046,7 @@ svg {
   width: 60px;
   height: 60px;
   padding: 6px;
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--bg-surface-soft);
   border: 1px solid var(--border-subtle);
   display: flex;
@@ -1293,7 +1063,7 @@ svg {
 
 .edu-year {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--blue-ink);
   background: var(--blue-soft);
@@ -1303,7 +1073,7 @@ svg {
 }
 
 .edu-left h3 {
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   margin-bottom: 4px;
 }
 
@@ -1313,14 +1083,11 @@ svg {
 }
 
 .edu-score {
-  font-size: 0.92rem;
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 700;
   color: var(--blue-ink);
   margin-bottom: 8px;
-}
-
-.edu-score strong {
-  font-family: var(--font-heading);
-  font-weight: 700;
 }
 
 .edu-desc {
@@ -1328,6 +1095,7 @@ svg {
   color: var(--text-secondary);
 }
 
+/* Credentials section */
 .credentials-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1344,6 +1112,10 @@ svg {
   gap: 10px;
 }
 
+.credential-card-featured {
+  border-color: var(--border-strong);
+}
+
 .credential-top {
   display: flex;
   flex-wrap: wrap;
@@ -1353,7 +1125,7 @@ svg {
 }
 
 .credential-type {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--blue-ink);
   background: var(--blue-soft);
@@ -1362,17 +1134,17 @@ svg {
 }
 
 .credential-date {
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
 }
 
 .credential-card h3 {
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   line-height: 1.42;
 }
 
 .credential-sub {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
 }
 
@@ -1386,8 +1158,9 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   font-family: var(--font-heading);
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--blue);
   transition: color var(--transition);
@@ -1401,18 +1174,22 @@ svg {
 
 .credential-link:hover {
   color: var(--blue-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.credential-link:active {
+  opacity: 0.8;
 }
 
 .credential-link:hover svg {
   transform: translate(2px, -2px);
 }
 
-/* ==========================================================================
-   CONTACT SECTION (Curved Soft Sky-Blue Band)
-   ========================================================================== */
+/* Contact section: flat 2-column split inside a single shell */
 .contact-section {
   position: relative;
-  padding-top: 112px;
+  padding-top: 88px;
   background-color: var(--bg-hero);
   overflow: hidden;
 }
@@ -1421,9 +1198,9 @@ svg {
   position: relative;
   z-index: 2;
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 28px;
+  padding: 24px;
   box-shadow: var(--shadow-sm);
   display: grid;
   grid-template-columns: 1fr;
@@ -1440,7 +1217,6 @@ svg {
 .contact-links {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
 .contact-item {
@@ -1448,71 +1224,62 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 15px;
-  border-radius: var(--radius-md);
-  background: var(--bg-surface-soft);
-  border: 1px solid var(--border-subtle);
-  transition: border-color var(--transition), transform var(--transition);
+  padding: 14px 0;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.contact-item:hover {
-  border-color: var(--blue-soft-strong);
-  transform: translateY(-1px);
+.contact-item:last-child {
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .contact-item-link {
   justify-content: flex-start;
+  transition: color var(--transition);
+}
+
+.contact-item-link:hover .contact-value,
+.contact-link-main:hover .contact-value {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .contact-link-main {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
-}
-
-.contact-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
-  background: var(--blue-soft);
-  color: var(--blue-ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.contact-icon svg {
-  width: 18px;
-  height: 18px;
+  padding: 4px 0;
 }
 
 .contact-item small {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .contact-item .contact-value {
   display: block;
-  font-size: 0.9rem;
-  font-weight: 400;
+  font-size: 0.94rem;
+  font-weight: 500;
   color: var(--text-primary);
   word-break: break-word;
+  transition: color var(--transition);
 }
 
 .copy-btn {
-  padding: 6px 12px;
-  border-radius: 7px;
-  border: 1px solid var(--border-subtle);
+  min-height: 44px;
+  min-width: 64px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface-soft);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  color: var(--text-secondary);
-  cursor: pointer;
+  color: var(--text-primary);
   flex-shrink: 0;
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
 }
 
 .copy-btn:hover,
@@ -1522,16 +1289,17 @@ svg {
   border-color: var(--blue-soft-strong);
 }
 
-/* Contact Form */
+.copy-btn:active {
+  transform: translateY(1px);
+}
+
 .contact-form {
-  background: var(--bg-surface-soft);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .contact-form h3 {
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   margin-bottom: 18px;
 }
 
@@ -1541,7 +1309,7 @@ svg {
 
 .form-group label {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 6px;
@@ -1550,18 +1318,18 @@ svg {
 .form-group input,
 .form-group textarea {
   width: 100%;
-  padding: 11px 13px;
+  min-height: 44px;
+  padding: 10px 13px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--bg-page);
-  font-size: 0.92rem;
-  outline: none;
+  font-size: 0.94rem;
   transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
 }
 
 .form-group textarea {
   resize: vertical;
-  min-height: 108px;
+  min-height: 112px;
 }
 
 .form-group input:focus,
@@ -1573,9 +1341,9 @@ svg {
 
 .form-feedback {
   margin-top: 12px;
-  font-size: 0.86rem;
-  font-weight: 500;
-  min-height: 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  min-height: 22px;
 }
 
 .form-feedback.success {
@@ -1583,12 +1351,10 @@ svg {
 }
 
 .form-feedback.error {
-  color: #c25151;
+  color: var(--error-text);
 }
 
-/* ==========================================================================
-   FOOTER
-   ========================================================================== */
+/* Footer */
 .footer {
   padding: 26px 0;
   background: var(--bg-page);
@@ -1603,50 +1369,50 @@ svg {
 }
 
 .footer-copy {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
-.footer-copy strong {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-/* ==========================================================================
-   SOFT SCROLL REVEAL
-   ========================================================================== */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-delay-1 { transition-delay: 0.08s; }
-.reveal-delay-2 { transition-delay: 0.16s; }
-
-/* ==========================================================================
-   RESPONSIVE BREAKPOINTS (Mobile-First)
-   ========================================================================== */
+/* Tablet breakpoint (640px+) */
 @media (min-width: 640px) {
   .container {
     padding: 0 28px;
+  }
+
+  .section {
+    padding: 68px 0;
+  }
+
+  .hero {
+    padding: 64px 0 104px;
   }
 
   .about-pillars {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .cards-grid {
+  .skills-columns {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .exp-item {
+    grid-template-columns: 185px 1fr;
+    gap: 24px;
+  }
+
+  .exp-aside {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .contact-shell {
+    padding: 32px;
   }
 }
 
+/* Desktop breakpoint (860px+) */
 @media (min-width: 860px) {
   .nav-menu {
     display: flex;
@@ -1660,16 +1426,20 @@ svg {
     display: none;
   }
 
+  .section {
+    padding: 84px 0;
+  }
+
   .hero {
-    padding: 88px 0 132px;
+    padding: 84px 0 124px;
   }
 
   .section-curve svg {
-    height: 54px;
+    height: 52px;
   }
 
   .contact-section {
-    padding-top: 128px;
+    padding-top: 120px;
   }
 
   .hero-container {
@@ -1686,8 +1456,9 @@ svg {
     margin: 0;
   }
 
-  .skills-grid {
+  .skills-columns {
     grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
   }
 
   .skills-footer {
@@ -1695,10 +1466,9 @@ svg {
     gap: 32px;
   }
 
-  .section-header-row {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
+  .exp-item {
+    grid-template-columns: 210px 1fr;
+    gap: 32px;
   }
 
   .education-card {
@@ -1719,5 +1489,12 @@ svg {
     grid-template-columns: 1fr 1.05fr;
     gap: 44px;
     padding: 40px;
+  }
+
+  .contact-form {
+    padding-top: 0;
+    padding-left: 44px;
+    border-top: none;
+    border-left: 1px solid var(--border-subtle);
   }
 }

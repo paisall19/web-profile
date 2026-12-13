@@ -1,20 +1,10 @@
-/* ==========================================================================
-   PORTFOLIO SOFT PASTEL — SCRIPT.JS
-   Vanilla JavaScript: Dark mode, mobile nav, scroll reveal, filter & form
-   ========================================================================== */
-
 document.addEventListener('DOMContentLoaded', () => {
-  /* ------------------------------------------------------------------------
-     1. Footer Year
-  ------------------------------------------------------------------------ */
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  /* ------------------------------------------------------------------------
-     2. Soft Dark Mode Toggle (with localStorage)
-  ------------------------------------------------------------------------ */
+  // Theme toggle with localStorage and system preference fallback
   const htmlEl = document.documentElement;
   const themeToggle = document.getElementById('themeToggle');
   const metaThemeColor = document.querySelector('meta[name="theme-color"]');
@@ -37,122 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let themeTransitionTimer = null;
   let themeToggleAnimTimer = null;
 
-  if (themeToggle) {
-    themeToggle.addEventListener('click', (e) => {
-      const currentTheme = htmlEl.getAttribute('data-theme') || 'light';
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-      // Animasi pop + ripple pada tombol dark/light mode
-      themeToggle.classList.remove('is-toggling');
-      void themeToggle.offsetWidth;
-      themeToggle.classList.add('is-toggling');
-      clearTimeout(themeToggleAnimTimer);
-      themeToggleAnimTimer = setTimeout(() => {
-        themeToggle.classList.remove('is-toggling');
-      }, 500);
-
-      const rect = themeToggle.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
-      const ripple = document.createElement('span');
-      ripple.className = 'nav-ripple';
-      ripple.style.width = `${size}px`;
-      ripple.style.height = `${size}px`;
-      const clickX = e && e.clientX ? e.clientX - rect.left : rect.width / 2;
-      const clickY = e && e.clientY ? e.clientY - rect.top : rect.height / 2;
-      ripple.style.left = `${clickX - size / 2}px`;
-      ripple.style.top = `${clickY - size / 2}px`;
-      themeToggle.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 580);
-
-      // Aktifkan transisi warna serempak di seluruh elemen agar tidak kaku
-      htmlEl.classList.add('theme-transitioning');
-      clearTimeout(themeTransitionTimer);
-
-      applyTheme(nextTheme);
-
-      themeTransitionTimer = setTimeout(() => {
-        htmlEl.classList.remove('theme-transitioning');
-      }, 460);
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     3. Mobile Navigation Drawer
-  ------------------------------------------------------------------------ */
-  const mobileToggle = document.getElementById('mobileToggle');
-  const navMenu = document.getElementById('navMenu');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  const closeMobileMenu = () => {
-    if (!navMenu || !mobileToggle) return;
-    navMenu.classList.remove('open');
-    mobileToggle.setAttribute('aria-expanded', 'false');
-  };
-
-  if (mobileToggle && navMenu) {
-    mobileToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = navMenu.classList.toggle('open');
-      mobileToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    navLinks.forEach((link) => {
-      link.addEventListener('click', closeMobileMenu);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
-        closeMobileMenu();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMobileMenu();
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Navbar Sliding Indicator, Click Ripple & Smooth Scroll-Down
-  ------------------------------------------------------------------------ */
-  const navbar = document.getElementById('navbar');
-  const sections = document.querySelectorAll('main section[id]');
-  let activeScrollAnimation = null;
-  let isProgrammaticScroll = false;
-
-  // Buat elemen sliding pill indicator di dalam navbar desktop
-  let navIndicator = null;
-  if (navMenu) {
-    navIndicator = document.createElement('span');
-    navIndicator.className = 'nav-indicator';
-    navIndicator.setAttribute('aria-hidden', 'true');
-    navMenu.prepend(navIndicator);
-  }
-
-  const moveNavIndicator = (activeLink) => {
-    if (!navIndicator || !navMenu || navMenu.classList.contains('open')) return;
-    if (!activeLink || window.innerWidth < 860) {
-      navIndicator.style.opacity = '0';
-      return;
-    }
-
-    const left = activeLink.offsetLeft;
-    const width = activeLink.offsetWidth;
-    navIndicator.style.width = `${width}px`;
-    navIndicator.style.transform = `translateX(${left}px)`;
-    navIndicator.style.opacity = '1';
-  };
-
-  const setActiveNavLink = (targetHref) => {
-    let matchedLink = null;
-    navLinks.forEach((link) => {
-      const isMatch = link.getAttribute('href') === targetHref;
-      link.classList.toggle('active', isMatch);
-      if (isMatch) matchedLink = link;
-    });
-    moveNavIndicator(matchedLink);
-  };
-
-  // Efek ripple & pop halus saat tombol navbar diklik
   const triggerClickEffect = (el, event) => {
     if (!el) return;
 
@@ -175,6 +49,115 @@ document.addEventListener('DOMContentLoaded', () => {
 
     el.appendChild(ripple);
     setTimeout(() => ripple.remove(), 580);
+  };
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', (e) => {
+      const currentTheme = htmlEl.getAttribute('data-theme') || 'light';
+      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+      themeToggle.classList.remove('is-toggling');
+      void themeToggle.offsetWidth;
+      themeToggle.classList.add('is-toggling');
+      clearTimeout(themeToggleAnimTimer);
+      themeToggleAnimTimer = setTimeout(() => {
+        themeToggle.classList.remove('is-toggling');
+      }, 500);
+
+      const rect = themeToggle.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'nav-ripple';
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      const clickX = e && e.clientX ? e.clientX - rect.left : rect.width / 2;
+      const clickY = e && e.clientY ? e.clientY - rect.top : rect.height / 2;
+      ripple.style.left = `${clickX - size / 2}px`;
+      ripple.style.top = `${clickY - size / 2}px`;
+      themeToggle.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 580);
+
+      htmlEl.classList.add('theme-transitioning');
+      clearTimeout(themeTransitionTimer);
+      themeTransitionTimer = setTimeout(() => {
+        htmlEl.classList.remove('theme-transitioning');
+      }, 460);
+
+      applyTheme(nextTheme);
+    });
+  }
+
+  // Mobile navigation drawer with Escape focus return
+  const mobileToggle = document.getElementById('mobileToggle');
+  const navMenu = document.getElementById('navMenu');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const closeMobileMenu = (restoreFocus = false) => {
+    if (!navMenu || !mobileToggle) return;
+    const wasOpen = navMenu.classList.contains('open');
+    navMenu.classList.remove('open');
+    mobileToggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && wasOpen) {
+      mobileToggle.focus();
+    }
+  };
+
+  if (mobileToggle && navMenu) {
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navMenu.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => closeMobileMenu(false));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+        closeMobileMenu(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu(true);
+    });
+  }
+
+  // Navbar active indicator, surface sync, and anchor scroll
+  const navbar = document.getElementById('navbar');
+  const sections = document.querySelectorAll('main section[id]');
+  let activeScrollAnimation = null;
+  let isProgrammaticScroll = false;
+
+  let navIndicator = null;
+  if (navMenu) {
+    navIndicator = document.createElement('span');
+    navIndicator.className = 'nav-indicator';
+    navIndicator.setAttribute('aria-hidden', 'true');
+    navMenu.prepend(navIndicator);
+  }
+
+  const moveNavIndicator = (activeLink) => {
+    if (!navIndicator || !navMenu || navMenu.classList.contains('open')) return;
+    if (!activeLink || window.innerWidth < 860) {
+      navIndicator.style.opacity = '0';
+      return;
+    }
+
+    navIndicator.style.width = `${activeLink.offsetWidth}px`;
+    navIndicator.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+    navIndicator.style.opacity = '1';
+  };
+
+  const setActiveNavLink = (targetHref) => {
+    let matchedLink = null;
+    navLinks.forEach((link) => {
+      const isMatch = link.getAttribute('href') === targetHref;
+      link.classList.toggle('active', isMatch);
+      if (isMatch) matchedLink = link;
+    });
+    moveNavIndicator(matchedLink);
   };
 
   const easeInOutCubic = (t) =>
@@ -203,7 +186,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (Math.abs(distance) < 4) return;
 
-    // Durasi adaptif agar terasa jelas & halus (700ms - 1050ms)
     const duration = Math.min(1050, Math.max(700, Math.abs(distance) * 0.5));
     const startTime = performance.now();
     isProgrammaticScroll = true;
@@ -211,9 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const step = (currentTime) => {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      const easedProgress = easeInOutCubic(progress);
-
-      window.scrollTo(0, startY + distance * easedProgress);
+      window.scrollTo(0, startY + distance * easeInOutCubic(progress));
 
       if (progress < 1) {
         activeScrollAnimation = requestAnimationFrame(step);
@@ -226,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
     activeScrollAnimation = requestAnimationFrame(step);
   };
 
-  // Batalkan animasi jika user ikut scroll manual di tengah jalan
+  // Stop programmatic scroll if user scrolls manually mid-flight
   const cancelAutoScroll = () => {
     if (activeScrollAnimation) {
       cancelAnimationFrame(activeScrollAnimation);
@@ -237,42 +217,47 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('wheel', cancelAutoScroll, { passive: true });
   window.addEventListener('touchstart', cancelAutoScroll, { passive: true });
 
-  // Terapkan pada semua link navigasi (#about, #skills, #experience, #education, #contact, #home)
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const targetId = anchor.getAttribute('href');
-      if (!targetId || targetId === '#') return;
+      if (!targetId || targetId === '#' || targetId === '#main-content') return;
 
       const targetEl = document.querySelector(targetId);
       if (!targetEl) return;
 
       e.preventDefault();
 
-      if (anchor.classList.contains('nav-link') || anchor.classList.contains('nav-cta')) {
+      if (
+        anchor.classList.contains('nav-link') ||
+        anchor.classList.contains('nav-cta') ||
+        anchor.classList.contains('btn')
+      ) {
         triggerClickEffect(anchor, e);
       }
 
-      // Langsung geser pill aktif ke menu yang diklik
       setActiveNavLink(targetId);
-
-      closeMobileMenu();
+      closeMobileMenu(false);
       smoothScrollTo(targetEl);
 
-      // Update hash URL tanpa lompatan kasar
       if (history.pushState) {
         history.pushState(null, '', targetId);
       }
     });
   });
 
-  window.addEventListener('resize', () => {
-    const activeLink = document.querySelector('.nav-link.active');
-    moveNavIndicator(activeLink);
+  // Click ripple & pop feedback for non-anchor buttons (e.g., Unduh CV, Kirim Email, Kirim Pesan)
+  document.querySelectorAll('.btn:not([href^="#"])').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      if (!btn.disabled) {
+        triggerClickEffect(btn, e);
+      }
+    });
   });
 
-  /* ------------------------------------------------------------------------
-     4b. Sticky Navbar Shadow & Active Link Highlight
-  ------------------------------------------------------------------------ */
+  window.addEventListener('resize', () => {
+    moveNavIndicator(document.querySelector('.nav-link.active'));
+  });
+
   const updateNavSurface = (scrollY) => {
     if (!navbar) return;
     const probeY = scrollY + (navbar.offsetHeight || 70) * 0.55;
@@ -321,106 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateNavOnScroll, { passive: true });
   updateNavOnScroll();
 
-  /* ------------------------------------------------------------------------
-     5. Soft Scroll Reveal
-  ------------------------------------------------------------------------ */
-  const revealElements = document.querySelectorAll('.reveal');
-
-  if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -30px 0px',
-      }
-    );
-
-    revealElements.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealElements.forEach((el) => el.classList.add('is-visible'));
-  }
-
-  /* ------------------------------------------------------------------------
-     6. Experience / Projects Category Filter (with Sliding Indicator)
-  ------------------------------------------------------------------------ */
-  const filterBar = document.querySelector('.filter-bar');
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('#projectGrid .exp-card');
-
-  let filterIndicator = null;
-  if (filterBar) {
-    filterIndicator = document.createElement('span');
-    filterIndicator.className = 'filter-indicator';
-    filterIndicator.setAttribute('aria-hidden', 'true');
-    filterBar.prepend(filterIndicator);
-  }
-
-  const moveFilterIndicator = (activeBtn) => {
-    if (!filterIndicator || !activeBtn) return;
-    filterIndicator.style.width = `${activeBtn.offsetWidth}px`;
-    filterIndicator.style.height = `${activeBtn.offsetHeight}px`;
-    filterIndicator.style.transform = `translate(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px)`;
-    filterIndicator.style.opacity = '1';
-  };
-
-  // Posisikan indicator saat halaman selesai dimuat
-  const initialActiveFilter = document.querySelector('.filter-btn.active');
-  if (initialActiveFilter) {
-    requestAnimationFrame(() => moveFilterIndicator(initialActiveFilter));
-    window.addEventListener('load', () => moveFilterIndicator(document.querySelector('.filter-btn.active')));
-  }
-
-  window.addEventListener('resize', () => {
-    moveFilterIndicator(document.querySelector('.filter-btn.active'));
-  });
-
-  filterButtons.forEach((button) => {
-    button.addEventListener('click', (e) => {
-      const selectedFilter = button.getAttribute('data-filter');
-
-      triggerClickEffect(button, e);
-
-      filterButtons.forEach((btn) => {
-        const isActive = btn === button;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-selected', String(isActive));
-      });
-
-      moveFilterIndicator(button);
-
-      let visibleIndex = 0;
-      projectCards.forEach((card) => {
-        const cardCategory = card.getAttribute('data-category');
-        const shouldShow = selectedFilter === 'all' || cardCategory === selectedFilter;
-
-        card.classList.remove('is-entering');
-        card.style.animationDelay = '';
-
-        if (shouldShow) {
-          card.classList.remove('is-hidden');
-          // Pastikan kartu yang belum ter-reveal tetap tampil saat difilter
-          card.classList.add('is-visible');
-          void card.offsetWidth;
-          card.style.animationDelay = `${visibleIndex * 55}ms`;
-          card.classList.add('is-entering');
-          visibleIndex += 1;
-        } else {
-          card.classList.add('is-hidden');
-        }
-      });
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     7. Copy Email Micro-Interaction
-  ------------------------------------------------------------------------ */
+  // Copy email button
   const copyEmailBtn = document.getElementById('copyEmailBtn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', async () => {
@@ -429,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       try {
         await navigator.clipboard.writeText(textToCopy);
-        copyEmailBtn.textContent = 'Tersalin!';
+        copyEmailBtn.textContent = 'Tersalin';
         copyEmailBtn.classList.add('copied');
       } catch {
         copyEmailBtn.textContent = 'Gagal';
@@ -442,9 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ------------------------------------------------------------------------
-     8. Contact Form Validation & FormSubmit AJAX Submission
-  ------------------------------------------------------------------------ */
+  // Contact form validation and FormSubmit AJAX submission
   const contactForm = document.getElementById('contactForm');
   const formFeedback = document.getElementById('formFeedback');
 
@@ -455,7 +339,6 @@ document.addEventListener('DOMContentLoaded', () => {
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      // Abaikan jika field honeypot terisi (indikasi bot spam)
       if (contactForm._honey && contactForm._honey.value) {
         return;
       }
@@ -468,25 +351,24 @@ document.addEventListener('DOMContentLoaded', () => {
       formFeedback.className = 'form-feedback';
 
       if (!name || !email || !message) {
-        formFeedback.textContent = 'Mohon lengkapi nama, email, dan pesan terlebih dahulu.';
+        formFeedback.textContent = 'Perhatian: Mohon lengkapi nama, email, dan pesan terlebih dahulu.';
         formFeedback.classList.add('error');
         return;
       }
 
       if (!emailPattern.test(email)) {
-        formFeedback.textContent = 'Format alamat email belum valid.';
+        formFeedback.textContent = 'Perhatian: Format alamat email belum valid.';
         formFeedback.classList.add('error');
         return;
       }
 
       if (window.location.protocol === 'file:') {
         formFeedback.textContent =
-          'Form membutuhkan server HTTP/HTTPS (localhost atau hosting) untuk mengirim pesan.';
+          'Perhatian: Form membutuhkan server HTTP/HTTPS (localhost atau hosting) untuk mengirim pesan.';
         formFeedback.classList.add('error');
         return;
       }
 
-      // Loading state pada tombol kirim
       if (submitBtn) submitBtn.disabled = true;
       if (submitBtnText) submitBtnText.textContent = 'Mengirim...';
       formFeedback.textContent = 'Sedang mengirim pesan...';
@@ -511,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const result = await response.json();
 
         if (response.ok && (result.success === 'true' || result.success === true)) {
-          formFeedback.textContent = `Terima kasih, ${name}! Pesan Anda berhasil terkirim.`;
+          formFeedback.textContent = `Berhasil: Terima kasih, ${name}. Pesan Anda sudah terkirim.`;
           formFeedback.classList.add('success');
           contactForm.reset();
         } else {
@@ -522,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
           error instanceof Error && error.message && error.message !== 'Failed to fetch'
             ? error.message
             : 'Maaf, pesan gagal terkirim. Silakan coba lagi atau kirim langsung ke techfazditt@gmail.com.';
-        formFeedback.textContent = errorMessage;
+        formFeedback.textContent = `Gagal: ${errorMessage}`;
         formFeedback.classList.add('error');
       } finally {
         if (submitBtn) submitBtn.disabled = false;
