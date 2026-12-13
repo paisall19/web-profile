@@ -97,16 +97,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const wasOpen = navMenu.classList.contains('open');
     navMenu.classList.remove('open');
     mobileToggle.setAttribute('aria-expanded', 'false');
+    mobileToggle.setAttribute('aria-label', 'Buka menu navigasi');
     if (restoreFocus && wasOpen) {
       mobileToggle.focus();
     }
   };
+
+  let mobileToggleAnimTimer = null;
 
   if (mobileToggle && navMenu) {
     mobileToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       const isOpen = navMenu.classList.toggle('open');
       mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      mobileToggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+
+      mobileToggle.classList.remove('is-toggling');
+      void mobileToggle.offsetWidth;
+      mobileToggle.classList.add('is-toggling');
+      clearTimeout(mobileToggleAnimTimer);
+      mobileToggleAnimTimer = setTimeout(() => {
+        mobileToggle.classList.remove('is-toggling');
+      }, 500);
+
+      const rect = mobileToggle.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'nav-ripple';
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      const clickX = e && e.clientX ? e.clientX - rect.left : rect.width / 2;
+      const clickY = e && e.clientY ? e.clientY - rect.top : rect.height / 2;
+      ripple.style.left = `${clickX - size / 2}px`;
+      ripple.style.top = `${clickY - size / 2}px`;
+      mobileToggle.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 580);
     });
 
     navLinks.forEach((link) => {
