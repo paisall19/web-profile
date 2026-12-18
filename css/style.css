@@ -1422,7 +1422,7 @@ svg {
 .tool-grid {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1968,6 +1968,10 @@ svg {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .tool-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
   .exp-item {
     grid-template-columns: 185px 1fr;
     column-gap: 44px;
@@ -2063,10 +2067,6 @@ svg {
   .skills-columns {
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
-  }
-
-  .tool-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .exp-item {
