@@ -30,6 +30,12 @@
   --blue-ink: #1e4e7c;
   --error-text: #b42323;
 
+  --decor-solid: #2f74bf;
+  --decor-mid: #74b0e6;
+  --decor-soft: #cde2f7;
+  --decor-dot: #4b8ec9;
+  --decor-stroke: #3c7ec0;
+
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 18px;
@@ -67,6 +73,12 @@
   --blue-soft-strong: rgba(122, 184, 240, 0.26);
   --blue-ink: #b8dcfa;
   --error-text: #f58a8a;
+
+  --decor-solid: #5a9fe0;
+  --decor-mid: #3a6fa5;
+  --decor-soft: #223852;
+  --decor-dot: #6aaae6;
+  --decor-stroke: #5f9ed9;
 }
 
 *,
@@ -771,7 +783,445 @@ svg {
 
 /* Shared section layout */
 .section {
+  position: relative;
+  overflow: hidden;
   padding: 56px 0;
+}
+
+.section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Card-anchored abstract geometric shapes & dot clusters */
+.decor-wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.decor-wrap > :not(.decor-layer) {
+  position: relative;
+  z-index: 1;
+}
+
+.decor-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.section-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.decor-shape {
+  position: absolute;
+  display: block;
+}
+
+.decor-dots {
+  background-image: radial-gradient(circle, var(--decor-dot) 3.2px, transparent 3.7px);
+  background-size: 16px 16px;
+}
+
+.decor-triangle path {
+  fill: var(--decor-mid);
+}
+
+/* 1. Hero: tilted squircle + dot grid + circle peeking behind summary card */
+.decor-hero .decor-squircle {
+  top: -26px;
+  right: -28px;
+  width: 112px;
+  height: 112px;
+  border-radius: 26px;
+  background: var(--decor-solid);
+  transform: rotate(14deg);
+}
+
+.decor-hero .decor-dots {
+  top: 96px;
+  right: -30px;
+  width: 48px;
+  height: 64px;
+}
+
+.decor-hero .decor-circle {
+  bottom: -24px;
+  left: -24px;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--decor-soft);
+}
+
+/* 2. About: solid arch + dot grid + hollow ring behind profile photo */
+.decor-about .decor-arch {
+  top: -22px;
+  left: -22px;
+  width: 98px;
+  height: 98px;
+  border-radius: 48px 18px 18px 18px;
+  background: var(--decor-solid);
+  transform: rotate(-10deg);
+}
+
+.decor-about .decor-dots {
+  bottom: -18px;
+  right: -22px;
+  width: 64px;
+  height: 48px;
+}
+
+.decor-about .decor-ring {
+  bottom: -22px;
+  left: -22px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 9px solid var(--decor-mid);
+}
+
+/* 3. Skills: semicircle + diamond + ring + dots along outer margins */
+.section-shapes--skills .decor-semi {
+  top: 44px;
+  right: -26px;
+  width: 124px;
+  height: 62px;
+  border-radius: 124px 124px 0 0;
+  background: var(--decor-mid);
+  transform: rotate(-28deg);
+}
+
+.section-shapes--skills .decor-diamond {
+  top: 118px;
+  right: 36px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--decor-solid);
+  transform: rotate(45deg);
+}
+
+.section-shapes--skills .decor-ring {
+  bottom: -28px;
+  left: -28px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 12px solid var(--decor-soft);
+}
+
+.section-shapes--skills .decor-dots {
+  bottom: 24px;
+  right: 20px;
+  width: 80px;
+  height: 48px;
+}
+
+/* 4. Experience: tilted pill + dots + rounded triangle + squircle behind timeline */
+.decor-experience .decor-pill {
+  top: -22px;
+  right: -28px;
+  width: 122px;
+  height: 62px;
+  border-radius: 999px;
+  background: var(--decor-solid);
+  transform: rotate(-20deg);
+}
+
+.decor-experience .decor-dots {
+  top: 54px;
+  right: -28px;
+  width: 48px;
+  height: 64px;
+}
+
+.decor-experience .decor-triangle {
+  top: 44%;
+  left: -38px;
+  width: 84px;
+  height: 84px;
+  transform: rotate(-18deg);
+}
+
+.decor-experience .decor-squircle {
+  bottom: -24px;
+  left: -24px;
+  width: 108px;
+  height: 108px;
+  border-radius: 26px;
+  background: var(--decor-soft);
+  transform: rotate(16deg);
+}
+
+.decor-experience .decor-circle {
+  bottom: 72px;
+  left: -24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--decor-solid);
+}
+
+/* 5. Education: rounded triangle + leaf squircle + dots behind education cards */
+.decor-education .decor-triangle {
+  top: -34px;
+  left: -26px;
+  width: 92px;
+  height: 92px;
+  transform: rotate(12deg);
+}
+
+.decor-education .decor-triangle path {
+  fill: var(--decor-solid);
+}
+
+.decor-education .decor-leaf {
+  bottom: -24px;
+  right: -24px;
+  width: 106px;
+  height: 106px;
+  border-radius: 50% 18px 50% 18px;
+  background: var(--decor-mid);
+  transform: rotate(-12deg);
+}
+
+.decor-education .decor-dots {
+  bottom: 76px;
+  right: -28px;
+  width: 48px;
+  height: 64px;
+}
+
+/* 6. Credentials: thick donut ring + rotated diamond + dots + quarter circle */
+.decor-credentials .decor-ring {
+  top: -30px;
+  right: -30px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 14px solid var(--decor-solid);
+}
+
+.decor-credentials .decor-diamond {
+  bottom: -24px;
+  left: -24px;
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  background: var(--decor-mid);
+  transform: rotate(36deg);
+}
+
+.decor-credentials .decor-dots {
+  bottom: 70px;
+  left: -28px;
+  width: 48px;
+  height: 64px;
+}
+
+.decor-credentials .decor-quarter {
+  bottom: -20px;
+  right: -20px;
+  width: 82px;
+  height: 82px;
+  border-radius: 14px 14px 82px 14px;
+  background: var(--decor-soft);
+  transform: rotate(8deg);
+}
+
+/* 7. Contact: tilted squircle + dot grid + semicircle + hollow ring behind shell */
+.decor-contact .decor-squircle {
+  top: -26px;
+  left: -26px;
+  width: 116px;
+  height: 116px;
+  border-radius: 28px;
+  background: var(--decor-solid);
+  transform: rotate(-15deg);
+}
+
+.decor-contact .decor-dots {
+  top: 98px;
+  left: -28px;
+  width: 48px;
+  height: 64px;
+}
+
+.decor-contact .decor-semi {
+  bottom: -24px;
+  right: -26px;
+  width: 128px;
+  height: 64px;
+  border-radius: 0 0 128px 128px;
+  background: var(--decor-mid);
+  transform: rotate(-16deg);
+}
+
+.decor-contact .decor-ring {
+  bottom: 48px;
+  right: -28px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 7px solid var(--decor-stroke);
+}
+
+@media (max-width: 639px) {
+  .decor-hero .decor-squircle {
+    top: -16px;
+    right: -12px;
+    width: 84px;
+    height: 84px;
+    border-radius: 20px;
+  }
+
+  .decor-hero .decor-dots {
+    top: 74px;
+    right: -14px;
+  }
+
+  .decor-hero .decor-circle {
+    bottom: -14px;
+    left: -12px;
+    width: 58px;
+    height: 58px;
+  }
+
+  .decor-about .decor-arch {
+    top: -14px;
+    left: -14px;
+    width: 78px;
+    height: 78px;
+  }
+
+  .decor-about .decor-dots {
+    bottom: -12px;
+    right: -14px;
+  }
+
+  .decor-about .decor-ring {
+    bottom: -14px;
+    left: -14px;
+    width: 46px;
+    height: 46px;
+    border-width: 7px;
+  }
+
+  .section-shapes--skills .decor-semi {
+    top: 16px;
+    right: -40px;
+    width: 96px;
+    height: 48px;
+    opacity: 0.55;
+  }
+
+  .section-shapes--skills .decor-diamond {
+    display: none;
+  }
+
+  .section-shapes--skills .decor-ring {
+    bottom: -36px;
+    left: -36px;
+    width: 76px;
+    height: 76px;
+    opacity: 0.6;
+  }
+
+  .section-shapes--skills .decor-dots {
+    display: none;
+  }
+
+  .decor-experience .decor-pill {
+    top: -14px;
+    right: -14px;
+    width: 92px;
+    height: 48px;
+  }
+
+  .decor-experience .decor-dots,
+  .decor-experience .decor-triangle,
+  .decor-experience .decor-circle {
+    display: none;
+  }
+
+  .decor-experience .decor-squircle {
+    bottom: -14px;
+    left: -12px;
+    width: 78px;
+    height: 78px;
+  }
+
+  .decor-education .decor-triangle {
+    top: -22px;
+    left: -12px;
+    width: 68px;
+    height: 68px;
+  }
+
+  .decor-education .decor-leaf {
+    bottom: -14px;
+    right: -12px;
+    width: 78px;
+    height: 78px;
+  }
+
+  .decor-education .decor-dots {
+    display: none;
+  }
+
+  .decor-credentials .decor-ring {
+    top: -18px;
+    right: -14px;
+    width: 66px;
+    height: 66px;
+    border-width: 10px;
+  }
+
+  .decor-credentials .decor-diamond {
+    bottom: -14px;
+    left: -12px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .decor-credentials .decor-dots {
+    display: none;
+  }
+
+  .decor-credentials .decor-quarter {
+    bottom: -12px;
+    right: -12px;
+    width: 60px;
+    height: 60px;
+  }
+
+  .decor-contact .decor-squircle {
+    top: -16px;
+    left: -12px;
+    width: 84px;
+    height: 84px;
+  }
+
+  .decor-contact .decor-dots,
+  .decor-contact .decor-ring {
+    display: none;
+  }
+
+  .decor-contact .decor-semi {
+    bottom: -14px;
+    right: -14px;
+    width: 94px;
+    height: 47px;
+  }
 }
 
 .section-tinted {
