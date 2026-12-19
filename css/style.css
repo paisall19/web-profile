@@ -2110,3 +2110,47 @@ svg {
     border-left: 1px solid var(--border-subtle);
   }
 }
+
+/* Per-section entrance animation on initial page open and first view */
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sectionShapesReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html.reveal-ready main > section:not(.is-visible) > .container > *,
+html.reveal-ready .footer:not(.is-visible) > .container > *,
+html.reveal-ready main > section:not(.is-visible) > .section-shapes {
+  opacity: 0;
+}
+
+html.reveal-ready main > section.is-visible > .container > *,
+html.reveal-ready .footer.is-visible > .container > * {
+  animation: sectionReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.reveal-ready main > section.is-visible > .container > *:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+html.reveal-ready main > section.is-visible > .container > *:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+html.reveal-ready main > section.is-visible > .section-shapes {
+  animation: sectionShapesReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}

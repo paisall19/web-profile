@@ -331,6 +331,45 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateNavOnScroll, { passive: true });
   updateNavOnScroll();
 
+  // Per-section reveal animation on initial load and first scroll into view
+  const revealTargets = document.querySelectorAll('main > section, footer.footer');
+
+  if (!('IntersectionObserver' in window)) {
+    htmlEl.classList.remove('reveal-ready');
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+  } else if (revealTargets.length > 0) {
+    htmlEl.classList.add('reveal-ready');
+
+    const revealSection = (el) => {
+      el.classList.add('is-visible');
+    };
+
+    const sectionObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealSection(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.02,
+        rootMargin: '0px 0px -32px 0px',
+      }
+    );
+
+    revealTargets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const inInitialView = rect.top < window.innerHeight - 32 && rect.bottom > 0;
+      if (inInitialView) {
+        revealSection(el);
+      } else {
+        sectionObserver.observe(el);
+      }
+    });
+  }
+
   // Copy email button
   const copyEmailBtn = document.getElementById('copyEmailBtn');
   if (copyEmailBtn) {
