@@ -331,43 +331,92 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateNavOnScroll, { passive: true });
   updateNavOnScroll();
 
-  // Per-section reveal animation on initial load and first scroll into view
-  const revealTargets = document.querySelectorAll('main > section, footer.footer');
+  // Per-element reveal animation on initial load and first scroll into view
+  const revealSelector = [
+    '.hero-title',
+    '.hero-role',
+    '.hero-bio',
+    '.hero-actions',
+    '.hero-card-wrap',
+    '.section-index',
+    '.section-title',
+    '.section-subtitle',
+    '.about-body > p',
+    '.pillar-item',
+    '.skill-col',
+    '.skills-footer .block-label',
+    '.tool-item',
+    '.exp-item',
+    '.education-card',
+    '.credential-card',
+    '.contact-lead',
+    '.contact-item',
+    '.contact-form h3',
+    '.contact-form .form-group',
+    '.contact-form button[type="submit"]',
+    '.footer-copy',
+  ].join(', ');
+
+  const revealTargets = Array.from(document.querySelectorAll(revealSelector));
 
   if (!('IntersectionObserver' in window)) {
     htmlEl.classList.remove('reveal-ready');
-    revealTargets.forEach((el) => el.classList.add('is-visible'));
+    revealTargets.forEach((el) => el.classList.add('is-revealed'));
   } else if (revealTargets.length > 0) {
     htmlEl.classList.add('reveal-ready');
 
-    const revealSection = (el) => {
-      el.classList.add('is-visible');
+    const revealBatch = (elements) => {
+      elements.forEach((el, idx) => {
+        if (el.classList.contains('is-visible') || el.classList.contains('is-revealed')) return;
+        const step = el.classList.contains('tool-item') ? 0.045 : 0.075;
+        const delay = Math.min(idx * step, 0.42);
+        el.style.setProperty('--reveal-delay', `${delay.toFixed(3)}s`);
+        el.classList.add('is-visible');
+        el.addEventListener(
+          'animationend',
+          () => {
+            el.classList.remove('is-visible');
+            el.classList.add('is-revealed');
+            el.style.removeProperty('--reveal-delay');
+          },
+          { once: true }
+        );
+      });
     };
 
-    const sectionObserver = new IntersectionObserver(
+    const elementObserver = new IntersectionObserver(
       (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            revealSection(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
+        const visibleBatch = entries
+          .filter((entry) => entry.isIntersecting)
+          .map((entry) => entry.target);
+
+        if (visibleBatch.length > 0) {
+          visibleBatch.sort((a, b) => revealTargets.indexOf(a) - revealTargets.indexOf(b));
+          revealBatch(visibleBatch);
+          visibleBatch.forEach((el) => observer.unobserve(el));
+        }
       },
       {
-        threshold: 0.02,
-        rootMargin: '0px 0px -32px 0px',
+        threshold: 0.08,
+        rootMargin: '0px 0px -24px 0px',
       }
     );
 
+    const initialBatch = [];
     revealTargets.forEach((el) => {
+      el.classList.add('reveal-item');
       const rect = el.getBoundingClientRect();
-      const inInitialView = rect.top < window.innerHeight - 32 && rect.bottom > 0;
+      const inInitialView = rect.top < window.innerHeight - 24 && rect.bottom > 0;
       if (inInitialView) {
-        revealSection(el);
+        initialBatch.push(el);
       } else {
-        sectionObserver.observe(el);
+        elementObserver.observe(el);
       }
     });
+
+    if (initialBatch.length > 0) {
+      revealBatch(initialBatch);
+    }
   }
 
   // Copy email button

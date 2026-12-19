@@ -2111,11 +2111,11 @@ svg {
   }
 }
 
-/* Per-section entrance animation on initial page open and first view */
-@keyframes sectionReveal {
+/* Per-element entrance animation on initial page open and first view */
+@keyframes elementReveal {
   from {
     opacity: 0;
-    transform: translateY(36px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -2123,34 +2123,38 @@ svg {
   }
 }
 
-@keyframes sectionShapesReveal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-html.reveal-ready main > section:not(.is-visible) > .container > *,
-html.reveal-ready .footer:not(.is-visible) > .container > *,
-html.reveal-ready main > section:not(.is-visible) > .section-shapes {
+html.reveal-ready :is(
+  .hero-title,
+  .hero-role,
+  .hero-bio,
+  .hero-actions,
+  .hero-card-wrap,
+  .section-index,
+  .section-title,
+  .section-subtitle,
+  .about-body > p,
+  .pillar-item,
+  .skill-col,
+  .skills-footer .block-label,
+  .tool-item,
+  .exp-item,
+  .education-card,
+  .credential-card,
+  .contact-lead,
+  .contact-item,
+  .contact-form h3,
+  .contact-form .form-group,
+  .contact-form button[type="submit"],
+  .footer-copy
+):not(.is-visible):not(.is-revealed) {
   opacity: 0;
 }
 
-html.reveal-ready main > section.is-visible > .container > *,
-html.reveal-ready .footer.is-visible > .container > * {
-  animation: sectionReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+html.reveal-ready .reveal-item.is-visible {
+  animation: elementReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) both;
 }
 
-html.reveal-ready main > section.is-visible > .container > *:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-html.reveal-ready main > section.is-visible > .container > *:nth-child(3) {
-  animation-delay: 0.28s;
-}
-
-html.reveal-ready main > section.is-visible > .section-shapes {
-  animation: sectionShapesReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+html.reveal-ready .reveal-item.is-revealed {
+  opacity: 1;
+  animation: none;
 }
